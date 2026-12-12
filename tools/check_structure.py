@@ -29,6 +29,7 @@ def require_links(page, files):
 
 
 required = {ROOT / name for name in (
+    '.gitignore', 'LICENSE',
     'README.md', 'ROADMAP.md', 'PROGRESS.md', 'SOURCES.md', 'VERIFICATION.md',
     'prompts/README.md', 'capstone/README.md', 'AGENTS.md', 'tools/review-files.txt',
     'tools/check_structure.py', 'tools/prepare_review.py', 'tools/build_handbooks.py',

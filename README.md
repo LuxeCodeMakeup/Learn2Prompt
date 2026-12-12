@@ -56,3 +56,9 @@ Run `python3 tools/check_structure.py` from the course root to check the file in
 - [B · Materials-science analysis](projects/materials-analysis/README.md)
 - [Prompt library](prompts/README.md)
 - [Capstone](capstone/README.md)
+
+## License
+
+The [MIT No Attribution license (MIT-0)](LICENSE) covers the original Learn2Prompt code and course materials. These include the lessons, exercises, solutions, prompts, handbooks, original illustrations and synthetic data. You may use, copy, modify, publish, redistribute or sell them without crediting Learn2Prompt.
+
+Third-party material keeps its original terms. In particular, Figure 2 from Kang et al. in Module 01 is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and requires attribution. Keep the [figure credit](handbooks/README.md) when reusing it. See the [source register](SOURCES.md) for quoted excerpts and their origins.

@@ -13,7 +13,7 @@ python3 tools/check_structure.py
 ```text
 PASS: 9 modules, 18 exercise IDs, 9 quiz IDs and 27 matching answer files.
 PASS: project, prompt library and capstone inventory.
-PASS: 463 relative file links across 120 Markdown files.
+PASS: 469 relative file links across 120 Markdown files.
 ```
 
 The inventory checks confirm file presence and navigation. The learning content and project behavior have separate checks below.
@@ -71,13 +71,15 @@ python -B tools/prepare_review.py 04
 python -B tools/prepare_review.py 04 --archive ../Learn2Prompt-Module-04.zip
 ```
 
-Rendered and inspected all 17 pages. Confirmed a one-page summary, two diagrams, searchable Armenian and English, in-page text bounds, 51 resolved internal PDF links and eight HTTPS link annotations. Checked the draft and PDF validators on Modules 01–04. In disposable copies, the workflow rejected an unfinished module, mismatched quiz numbering and an archive missing a linked fixture. Four unrelated files stayed out of the archive. The tool refused to overwrite an existing ZIP. The review snapshot contains 161 listed files. Its extracted tree passed the same navigation checks.
+Rendered and inspected all 17 pages. Confirmed a one-page summary, two diagrams, searchable Armenian and English, in-page text bounds, 51 resolved internal PDF links and eight HTTPS link annotations. Checked the draft and PDF validators on Modules 01–04. In disposable copies, the workflow rejected an unfinished module, mismatched quiz numbering and an archive missing a linked fixture. Four unrelated files stayed out of the archive. The tool refused to overwrite an existing ZIP. The original Module 04 review snapshot contains 161 listed files. Its extracted tree passed the same navigation checks.
 
 ## Git distribution checks · 2026-12-13
 
 Exported the staged course with `git checkout-index --all --prefix="$work/review/"` into a fresh temporary directory. Checked the staged filenames against `tools/review-files.txt`. All five PDFs opened. No listed path matched `git check-ignore --no-index --stdin < tools/review-files.txt`. The ignore rules covered personal progress, local databases, Python environments, credentials and generated reports.
 
 Ran `python3 -B -m unittest discover -s tests -v` in the Project A starter, solution and Module 04 scaffold folders. The suites passed 4, 8 and 7 tests. From the Project B root, the starter passed 4 tests. Installed `requirements.txt` in a fresh virtual environment and ran `.venv/bin/python -m pip check`. The complete edition passed 7 tests. Running `.venv/bin/python -m solution.analysis data/synthetic_stress.csv --out my-report` followed by `diff -qr report my-report` reproduced the three report files exactly. The five suites passed 30 tests in total.
+
+The Git distribution adds a root `.gitignore` and `LICENSE` to the reviewed 161 files. The MIT-0 license text matches the [SPDX text](https://spdx.org/licenses/MIT-0.html) and the [Open Source Initiative text](https://opensource.org/license/mit-0) after normalizing quotes and whitespace and filling in the year and copyright holder. The Module 01 research figure retains its original CC BY 4.0 credit.
 
 ## Research
 

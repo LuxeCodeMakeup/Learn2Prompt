@@ -1,5 +1,6 @@
 .gitignore
 AGENTS.md
+LICENSE
 PROGRESS.md
 README.md
 ROADMAP.md
