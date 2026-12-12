@@ -1,0 +1,13 @@
+position_mm,treatment,stress_MPa,uncertainty_MPa
+0,before,148,4
+2,before,132,4
+4,before,115,3
+6,before,88,3
+8,before,84,3
+10,before,72,2
+8,after,70,3
+0,after,112,3
+6,after,93,3
+10,after,64,2
+2,after,102,4
+4,after,,

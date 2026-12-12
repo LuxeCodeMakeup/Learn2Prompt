@@ -1,0 +1,44 @@
+@page {
+  size: A4; margin: 18mm 17mm 17mm;
+  @top-left { content: "Learn2Prompt"; color: #175e5a; font: bold 9pt "DejaVu Sans"; }
+  @top-right { content: string(module); color: #465866; font: 8pt "DejaVu Sans"; }
+  @bottom-left { content: "Learn2Prompt  /  Learning materials"; font: 8pt "DejaVu Sans"; color: #526271; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "DejaVu Sans"; color: #526271; }
+}
+* {box-sizing: border-box}
+body { margin: 0; color: #1b2935; font: 10.1pt/1.47 "DejaVu Sans","Noto Sans Armenian",sans-serif; }
+h1,h2,h3 { line-height:1.2; break-after:avoid; color:#123851 }
+h1 { font-size:23pt; letter-spacing:-.7pt; margin:1mm 0 4mm; padding-bottom:3mm; border-bottom:2px solid #197770; }
+h2 { font-size:14pt; margin:5mm 0 1.8mm; }
+h3 { font-size:11pt; margin:3mm 0 1mm; }
+p,ul,ol { margin: 1.7mm 0 2.5mm; orphans:2; widows:2; }
+li { margin-bottom:1mm; } ul,ol {padding-left:6mm}
+a {color:#0c6763;text-decoration:underline;text-decoration-thickness:.5px;}
+pre { background:#eef3f5; border-left:2.5px solid #387693; padding:2.8mm; border-radius:2px; font-size:8.25pt; line-height:1.37; white-space:pre-wrap; overflow-wrap:anywhere; break-inside:avoid; }
+code { font-family:"DejaVu Sans Mono",monospace; font-size:.9em; overflow-wrap:anywhere; } pre code {font-size:inherit;}
+blockquote { margin:2.2mm 0; border-left:2.5px solid #aa6437; background:#faf3ea; padding:1mm 3mm; break-inside:avoid }
+table {width:100%;border-collapse:collapse; font-size:8.65pt;line-height:1.36;margin:2mm 0 3mm; }
+td,th {padding:1.45mm 1.8mm; text-align:left; vertical-align:top;border-bottom:.5pt solid #c3d1d4; overflow-wrap:anywhere;}
+th {background:#173f51;color:white;} tr:nth-child(even) td {background:#f1f5f5;} tr { break-inside:avoid; }
+p:has(+ pre),p:has(+ table),p:has(+ blockquote){break-after:avoid}
+section.major {break-before:page;}
+section:first-child {break-before:auto}
+figure {margin:3mm 0;break-inside:avoid;}
+figure img {display:block;width:100%;height:auto;}
+figcaption, .credit {font-size:8.8pt;line-height:1.4;color:#394e5a;margin:1.4mm 0 3mm;}
+.eyebrow {string-set:module content(); color:#176661;font-size:8.5pt;font-weight:bold;letter-spacing:.35pt;margin:0 0 2mm; }
+.jump {font-size:9pt;margin:2mm 0 4mm; }
+.reference {margin:3mm 0 4mm;break-inside:avoid}
+.reference h3 {margin-bottom:1mm;}
+.sources p {margin:1mm 0;}
+img {max-width:100%;height:auto;}
+p:has(>img:only-child) { margin:3mm 0 2mm; break-after:avoid; }
+#lesson { font-size:9.95pt; line-height:1.42; }
+#lesson p { margin-bottom:2mm; }
+#lesson table { margin-bottom:2mm; }
+#exercise-Q li {margin-bottom:5mm; padding-bottom:7mm; border-bottom:.5pt dotted #a2b5b8;}
+
+#brief th:first-child, #brief td:first-child { width:9mm; white-space:nowrap; }
+.sources:has(.reference:nth-of-type(6)) { font-size:9.1pt; line-height:1.27; }
+.sources:has(.reference:nth-of-type(6)) .reference { margin:2mm 0 3mm; }
+.sources:has(.reference:nth-of-type(6)) p { margin:.7mm 0; }

@@ -1,0 +1,11 @@
+--- tracker.py
++++ tracker.py
+@@ -51,7 +51,7 @@
+     assign.add_argument("owner", choices=OWNERS)
+     status = commands.add_parser("status", help="set a task's status")
+     status.add_argument("id", type=task_id)
+-    status.add_argument("status", choices=STATUSES)
++    status.add_argument("status", type=str.lower, choices=STATUSES)
+     commands.add_parser("progress", help="show each owner's and the team's task counts")
+     return parser.parse_args()
+ 

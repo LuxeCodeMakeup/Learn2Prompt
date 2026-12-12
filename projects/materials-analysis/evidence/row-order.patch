@@ -1,0 +1,11 @@
+--- solution/analysis.py
++++ solution/analysis.py
+@@ -26,7 +26,7 @@
+ def match(records: Records) -> list[Pair]:
+     before, after = records["before"], records["after"]
+     positions = sorted(before.keys() | after.keys())
+-    return [Pair(x, before.get(x), after.get(x)) for x in positions]
++    return [Pair(x, before.get(x), reading) for x, reading in zip(positions, after.values())]
+ 
+ 
+ def write_table(path, pairs):

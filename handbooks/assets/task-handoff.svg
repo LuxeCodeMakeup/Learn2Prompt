@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="225" viewBox="0 0 760 225" role="img" aria-label="Task 1 retains its ID and title through four operations. Task 2 remains with Ani in todo.">
+<rect width="760" height="225" rx="12" fill="#f0f5f5"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#173f51">
+<text x="24" y="37" font-size="18" font-weight="bold">Task 1  ·  Review notes</text>
+<path d="M42 102 H694" stroke="#398279" stroke-width="3"/>
+<g fill="#fff" stroke="#25756c" stroke-width="2">
+<rect x="20" y="70" width="158" height="65" rx="8"/><rect x="201" y="70" width="158" height="65" rx="8"/>
+<rect x="382" y="70" width="158" height="65" rx="8"/><rect x="563" y="70" width="176" height="65" rx="8"/></g>
+<g text-anchor="middle" font-size="14"><text x="99" y="94">add</text><text x="280" y="94">status 1 doing</text><text x="461" y="94">assign 1 Aram</text><text x="651" y="94">status 1 done</text></g>
+<g text-anchor="middle" font-size="16" font-weight="bold"><text x="99" y="118">Ani · todo</text><text x="280" y="118">Ani · doing</text><text x="461" y="118">Aram · doing</text><text x="651" y="118">Aram · done</text></g>
+<path d="M24 155 H736" stroke="#c6d7d6"/>
+<text x="24" y="187" font-size="16" font-weight="bold">Task 2  ·  Plot residuals</text><text x="292" y="187" font-size="16">Ani · todo throughout the updates to task 1</text>
+</g></svg>

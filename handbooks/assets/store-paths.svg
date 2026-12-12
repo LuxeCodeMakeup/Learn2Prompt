@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="243" viewBox="0 0 760 243" role="img" aria-label="Two working directories reach the same SQLite file with an absolute path. Relative paths can select separate databases.">
+<rect width="760" height="243" rx="12" fill="#f0f5f5"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#173f51">
+<text x="22" y="35" font-size="17" font-weight="bold">Same absolute path</text><text x="405" y="35" font-size="17" font-weight="bold">Same relative name</text>
+<path d="M380 16V224" stroke="#bacdcd"/>
+<g font-size="14"><text x="24" y="80">Ani's folder</text><text x="196" y="80">Aram's folder</text><text x="408" y="80">Ani's folder</text><text x="582" y="80">Aram's folder</text></g>
+<g stroke="#35776e" stroke-width="3" fill="none"><path d="M63 92 L158 137 L245 92 M158 137 V158"/></g>
+<rect x="23" y="159" width="327" height="48" rx="6" fill="#d8eae5"/><text x="186" y="190" font-size="17" text-anchor="middle">/shared/team.sqlite3</text>
+<path d="M461 92V158 M636 92V158" stroke="#b87544" stroke-width="3"/><g fill="#f4e6d8"><rect x="399" y="159" width="151" height="48" rx="6"/><rect x="564" y="159" width="178" height="48" rx="6"/></g>
+<g font-size="14" text-anchor="middle"><text x="474" y="189">Ani/team.sqlite3</text><text x="653" y="189">Aram/team.sqlite3</text></g>
+</g></svg>

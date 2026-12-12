@@ -1,0 +1,27 @@
+# Personal study records
+/PROGRESS.local.md
+
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.idea/
+.vscode/
+
+# Local environments, caches and generated data
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.zip
+*.bundle
+.DS_Store

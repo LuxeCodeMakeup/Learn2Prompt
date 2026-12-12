@@ -1,0 +1,66 @@
+--- tests/test_tracker.py
++++ tests/test_tracker.py
+@@ -15,9 +15,10 @@
+         self.addCleanup(directory.cleanup)
+         self.db = Path(directory.name) / "tasks.sqlite3"
+ 
+-    def cli(self, *args, success=True):
++    def cli(self, *args, success=True, database=None):
+         result = subprocess.run(
+-            [sys.executable, "-B", str(TRACKER), "--db", str(self.db), *args],
++            [sys.executable, "-B", str(TRACKER), "--db",
++             str(self.db) if database is None else database, *args],
+             cwd=self.db.parent,
+             text=True,
+             capture_output=True,
+@@ -27,10 +28,17 @@
+         else:
+             self.assertNotEqual(result.returncode, 0, result.stdout)
+             self.assertTrue(result.stderr.strip())
+-        return result.stdout
++        return result.stdout if success else result.stderr
+ 
+     def test_empty_list(self):
+         self.assertEqual(self.cli("list"), HEADER)
++
++    def test_rejects_nonpersistent_database(self):
++        for value in (":memory:", "", "   "):
++            with self.subTest(database=value):
++                message = self.cli("add", "Draft", "--owner", "Ani",
++                                   success=False, database=value)
++                self.assertIn("persistent SQLite file", message)
+ 
+     def test_tasks_persist_in_id_order_and_start_in_todo(self):
+         self.cli("add", "Write guide", "--owner", "Aram")
+--- tracker.py
++++ tracker.py
+@@ -14,9 +14,16 @@
+     return value
+ 
+ 
++def database_file(value):
++    if not value.strip() or value == ":memory:":
++        raise argparse.ArgumentTypeError("choose a persistent SQLite file")
++    return value
++
++
+ def parse_args():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("--db", default="tracker.sqlite3", help="SQLite file (default: %(default)s)")
++    parser.add_argument("--db", type=database_file, default="tracker.sqlite3",
++                        help="SQLite file (default: %(default)s)")
+     commands = parser.add_subparsers(dest="command", required=True)
+ 
+     add = commands.add_parser("add", help="create a task in todo")
+--- README.md
++++ README.md
+@@ -14,7 +14,8 @@
+ 
+ Put `--db PATH` before the command. SQLite creates the file on first use in an
+ existing directory. If you omit `--db`, the CLI uses `tracker.sqlite3` in the
+-current directory.
++current directory. The reviewed version rejects blank paths and `:memory:`
++because the tracker requires a persistent file with a usable name.
+ 
+ ## Try it
+ 

@@ -1,0 +1,18 @@
+--- tests/test_tracker.py
++++ tests/test_tracker.py
+@@ -66,6 +66,15 @@
+             ["2", "Ani", "done", "Plot"],
+         ])
+ 
++    def test_status_ignores_case(self):
++        self.cli("add", "Calibrate", "--owner", "Ani")
++        for value, expected in [
++            ("DONE", "done"), ("ToDo", "todo"), ("DoInG", "doing"), ("DoNe", "done"),
++        ]:
++            with self.subTest(value=value):
++                self.cli("status", "1", value)
++                self.assertEqual(self.tasks(), [["1", "Ani", expected, "Calibrate"]])
++
+     def test_reassign_preserves_status_and_updates_progress(self):
+         self.cli("add", "Calibrate", "--owner", "Ani")
+         self.cli("add", "Review", "--owner", "Aram")

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="290" viewBox="0 0 740 290" role="img" aria-labelledby="lanes-title lanes-description">
+  <title id="lanes-title">Independent work on the same module</title>
+  <desc id="lanes-description">A coordinator supplies the same command contract to the scaffold, focused change, practice and illustration agents. Each owns distinct files. An independent review checks the integrated module.</desc>
+  <rect width="740" height="290" rx="12" fill="#f1f5f5"/>
+  <g stroke="#357970" fill="none" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M185 145H207M207 42V249M207 42H225M207 111H225M207 180H225M207 249H225"/>
+    <path d="M215 36L225 42L215 48M215 105L225 111L215 117M215 174L225 180L215 186M215 243L225 249L215 255"/>
+    <path d="M510 42H531V249H510M510 111H531M510 180H531M531 145H551M541 139L551 145L541 151"/>
+  </g>
+  <rect x="16" y="82" width="169" height="126" rx="8" fill="#173f51"/>
+  <rect x="555" y="82" width="169" height="126" rx="8" fill="#175e5a"/>
+  <g fill="white" stroke="#a8c6c4" stroke-width="1.4">
+    <rect x="230" y="14" width="280" height="56" rx="7"/>
+    <rect x="230" y="83" width="280" height="56" rx="7"/>
+    <rect x="230" y="152" width="280" height="56" rx="7"/>
+    <rect x="230" y="221" width="280" height="56" rx="7"/>
+  </g>
+  <g font-family="DejaVu Sans, sans-serif" text-anchor="middle">
+    <g fill="white" font-size="15">
+      <text x="100" y="113" font-size="16" font-weight="bold">Coordinator</text>
+      <text x="100" y="139">One shared brief</text>
+      <text x="100" y="160">Commands, files</text>
+      <text x="100" y="181">and pass criteria</text>
+      <text x="639" y="113" font-size="16" font-weight="bold">Final checks</text>
+      <text x="639" y="139">Independent</text>
+      <text x="639" y="160">review, replay</text>
+      <text x="639" y="181">and PDF check</text>
+    </g>
+    <g fill="#173f51" font-size="17" font-weight="bold">
+      <text x="370" y="37">Scaffold</text>
+      <text x="370" y="106">Focused change</text>
+      <text x="370" y="175">Practice</text>
+      <text x="370" y="244">Illustrations</text>
+    </g>
+    <g fill="#264a60" font-size="14">
+      <text x="370" y="57">scaffold/</text>
+      <text x="370" y="126">Temporary Project A copy</text>
+      <text x="370" y="195">exercises/04-*  ·  solutions/04-*</text>
+      <text x="370" y="264">handbooks/assets/04-*</text>
+    </g>
+  </g>
+</svg>
