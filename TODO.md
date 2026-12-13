@@ -181,6 +181,6 @@ if [ ! -e PROGRESS.local.md ]; then cp PROGRESS.md PROGRESS.local.md; fi
 | [tools/build_handbooks.py](tools/build_handbooks.py) · [print.css](handbooks/assets/print.css) | Ծրագիրը հավաքում է ձեռնարկները դասերի ֆայլերից։ Ոճերի ֆայլը սահմանում է էջերի տեսքը։ |
 | [tools/prepare_review.py](tools/prepare_review.py) · [review-files.txt](tools/review-files.txt) | Ծրագիրը ստուգում է ձեռնարկները։ ZIP-ի համար վերցնում է ցուցակում նշված ֆայլերը։ |
 
-**Downloads.** `Learn2Prompt-Complete.zip`-ում կան սովորելու համար անհրաժեշտ բոլոր ֆայլերը։ `Learn2Prompt-Complete.bundle`-ը պարունակում է նաև Git-ի պատմությունը։ Երկուսից մեկը բավարար է։ [README.md](README.md)-ում նշված է երկու տարբերակով սկսելու կարգը։
+**Downloads.** `Learn2Prompt-Complete.zip`-ում կան սովորելու համար անհրաժեշտ բոլոր ֆայլերը։ `Learn2Prompt-Complete.bundle`-ը պարունակում է նաև Git-ի պատմությունը։ Կարող ես նաև դասընթացը կլոնավորել GitHub-ից։ [README.md](README.md)-ում նշված է յուրաքանչյուր տարբերակով սկսելու կարգը։
 
 [Open Module 01](modules/01-ai-work/README.md) · [Study order](#study-order) · [Progress checklist](PROGRESS.md)

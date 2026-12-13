@@ -23,4 +23,4 @@ Record each transition as Pending, In Progress, Research Completed, Content Comp
 | Prompts and unified book | Verified | All seven templates, examples and checks included. Unified 172-page PDF passed 122 section and navigation checks. |
 | Study guide | Verified | TODO.md links to all 207 companion files. Verified all nine page ranges and preservation of personal checkmarks. |
 | Final distribution | Completed | 208 files including the study guide. Use the complete ZIP or Git bundle for offline study. |
-| GitHub | Blocked | Owner confirmed. REST creation returned 403 and GraphQL createRepository was denied. Lookup still returns 404. Once a writable public repository is available, inspect its history, push without force and verify a public clone. |
+| GitHub | Completed | Published to the public LuxeCodeMakeup/Learn2Prompt repository on main. Verified an unauthenticated clone and checked the course inventory. |

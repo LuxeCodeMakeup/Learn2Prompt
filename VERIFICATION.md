@@ -195,7 +195,7 @@ python3 "$work/Learn2Prompt/tools/check_structure.py"
 ### Publication and limits
 
 - Authenticated GitHub lookup for `LuxeCodeMakeup/Learn2Prompt` returned 404. The REST creation request returned 403, `Resource not accessible by integration`. The GitHub CLI command `gh repo create LuxeCodeMakeup/Learn2Prompt --public` also returned a GraphQL permission error on `createRepository`. No remote history was changed.
-- Public push, public visibility verification and an anonymous GitHub clone remain blocked. The GitHub PR walkthrough was checked against documentation only. No live PR or review was submitted. The local clone above uses the Git bundle.
+- The initial publication attempt could not push or verify a public clone. The later publication is recorded below. The GitHub PR walkthrough was checked against documentation only. No live PR or review was submitted. The local clone above uses the Git bundle.
 - Runs cover the documented Linux environment. Windows, macOS, simultaneous remote writers, live service authorization and results on real materials were outside these checks.
 
 
@@ -205,3 +205,7 @@ python3 "$work/Learn2Prompt/tools/check_structure.py"
 - Rendered the guide with Pandoc in GitHub Flavored Markdown mode. Checked every target and all 19 links to headings. Compared each of the nine book page ranges with the named destinations in the 172-page course PDF. Checked the order of the 27 exercise and quiz links and the prompt appendix on pages 165–172.
 - Ran the first-session shell block twice in a fresh copy. Both personal files matched their templates on the first run. A checkmark added to each survived the second run. `git check-ignore -v PROGRESS.local.md TODO.local.md` confirmed both files stay local.
 - The release checks above apply to the updated ZIP and bundle. The original course PDFs and project sources are unchanged.
+
+## GitHub publication · 2026-12-13
+
+The owner created the public repository `LuxeCodeMakeup/Learn2Prompt`. GitHub reported write access and `git ls-remote origin` showed no existing references. Pushed the complete local history to `main` with a regular Git push. Verified the public clone with GitHub token variables unset, credential helpers disabled and terminal prompts disabled. The cloned commit matched the local release. `git fsck --full` and `python3 -B tools/check_structure.py` passed. Refreshed the ZIP and Git bundle from the published revision.

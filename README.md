@@ -13,7 +13,14 @@ A hands-on course in prompt engineering, AI-assisted development, and vibe codin
 
 **Offline study.** Open the complete PDF or one of the [individual handbooks](handbooks/README.md). The PDF contains the lessons, illustrated notes, prompts, exercises, answer keys and summaries. Use the companion files for the labs.
 
-**Course files.** Extract `Learn2Prompt-Complete.zip` and open the `Learn2Prompt` folder. If you have the Git bundle instead, run these commands in its directory. Use an unused destination folder.
+**GitHub.** Clone the public repository to get the complete course and its Git history.
+
+```sh
+git clone https://github.com/LuxeCodeMakeup/Learn2Prompt.git
+cd Learn2Prompt
+```
+
+**Offline course files.** Extract `Learn2Prompt-Complete.zip` and open the `Learn2Prompt` folder. If you have the Git bundle instead, run these commands in its directory. Use an unused destination folder.
 
 ```sh
 git clone Learn2Prompt-Complete.bundle Learn2Prompt
