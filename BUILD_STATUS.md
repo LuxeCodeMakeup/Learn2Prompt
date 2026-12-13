@@ -21,5 +21,5 @@ Record each transition as Pending, In Progress, Research Completed, Content Comp
 | 08 · Handoff | Verified | Six README runs passed. Reproduced missing dependency and stale output failures. Reviewed 18 pages. |
 | 09 · Capstone | Verified | Seven tracker checks, deliberate duplicate-title fault and recovery. Verified 14-file handoff, six new tests and all five means. Reviewed 28 pages. |
 | Prompts and unified book | Verified | All seven templates, examples and checks included. Unified 172-page PDF passed 122 section and navigation checks. |
-| Final distribution | Under Review | First ZIP extraction passed for 207 files. Next compare the final archive with the Git bundle clone and retest. |
-| GitHub | Blocked | Authenticated owner matched. REST creation returned 403. GraphQL createRepository was also denied. Retry public clone after access is available. |
+| Final distribution | Completed | Verified 207 files from the review ZIP and full Git bundle clone. All 38 tests and seven tracker checks passed. Use the complete archives for offline distribution. |
+| GitHub | Blocked | Owner confirmed. REST creation returned 403 and GraphQL createRepository was denied. Lookup still returns 404. Once a writable public repository is available, inspect its history, push without force and verify a public clone. |
