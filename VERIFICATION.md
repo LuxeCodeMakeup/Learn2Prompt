@@ -13,7 +13,7 @@ python3 tools/check_structure.py
 ```text
 PASS: 9 modules, 18 exercise IDs, 9 quiz IDs and 27 matching answer files.
 PASS: project, prompt library and capstone inventory.
-PASS: 782 relative file links across 138 Markdown files.
+PASS: 1020 relative file links across 139 Markdown files.
 ```
 
 The inventory checks confirm file presence, exercise links, prompt sections and navigation. The learning content and project behavior have separate checks below.
@@ -190,10 +190,18 @@ python3 "$work/Learn2Prompt/tools/check_structure.py"
 - Confirmed the inventory, the learner checklist and the roadmap. Counted 19 worked examples, 18 exercises, nine five-question quizzes and 27 matched solution pages. Reviewed all seven prompt categories. The learning example showed one task in the original database and only a header in the second.
 - Checked the nine individual PDFs, one-page project brief and complete PDF. Individual handbooks have 15, 15, 15, 17, 19, 17, 19, 18 and 28 pages. Each summary fits one page. A clean clone rebuilt all 11 PDFs. In Modules 01–03 the new builder moved the shared access date to each reference. Those three PDFs were refreshed from the clean build. All delivered PDFs now match that build in page count and extracted text. The complete edition contains 172 pages with 122 named sections checked. Rendered the pages and reviewed the contact sheets, Armenian text, figures, references and navigation. Fixed a stray link page and a split rubric. The complete PDF has 587 internal and 101 HTTPS link annotations. Internal targets resolved and extracted text stayed within the pages. Repeated annotations may point to the same URL.
 - Reviewed the explicit manifest against Git, local ignore rules and a scan for credential patterns. The single workspace path is part of the recorded scaffold assignment in Module 04. It includes a substitution instruction. No credential values, database files or environments were found.
-- The first ZIP comparison correctly detected an earlier checkpoint file in the rehearsal archive. Regenerating both packages from one revision fixed the mismatch. Verified ZIP member checksums, extracted links and all 207 files against the checkout and the bundle clone. The bundle contains complete history for main. The fresh clone passed `git fsck --full`, all 38 tests, the seven tracker acceptance checks and byte comparison of the three regenerated report files. The working tree remained clean.
+- The first ZIP comparison correctly detected an earlier checkpoint file in the rehearsal archive. Regenerating both packages from one revision fixed the mismatch. For the original release at `121fc48`, verified ZIP member checksums, extracted links and all 207 files against the checkout and the bundle clone. The bundle contains complete history for main. The fresh clone passed `git fsck --full`, all 38 tests, the seven tracker acceptance checks and byte comparison of the three regenerated report files. The working tree remained clean.
 
 ### Publication and limits
 
 - Authenticated GitHub lookup for `LuxeCodeMakeup/Learn2Prompt` returned 404. The REST creation request returned 403, `Resource not accessible by integration`. The GitHub CLI command `gh repo create LuxeCodeMakeup/Learn2Prompt --public` also returned a GraphQL permission error on `createRepository`. No remote history was changed.
 - Public push, public visibility verification and an anonymous GitHub clone remain blocked. The GitHub PR walkthrough was checked against documentation only. No live PR or review was submitted. The local clone above uses the Git bundle.
 - Runs cover the documented Linux environment. Windows, macOS, simultaneous remote writers, live service authorization and results on real materials were outside these checks.
+
+
+## Study guide update · 2026-12-13
+
+- Added `TODO.md` to the 208-file release. The guide points to all 207 other files. The README, roadmap, progress checklist and handbook index link back to it.
+- Rendered the guide with Pandoc in GitHub Flavored Markdown mode. Checked every target and all 19 links to headings. Compared each of the nine book page ranges with the named destinations in the 172-page course PDF. Checked the order of the 27 exercise and quiz links and the prompt appendix on pages 165–172.
+- Ran the first-session shell block twice in a fresh copy. Both personal files matched their templates on the first run. A checkmark added to each survived the second run. `git check-ignore -v PROGRESS.local.md TODO.local.md` confirmed both files stay local.
+- The release checks above apply to the updated ZIP and bundle. The original course PDFs and project sources are unchanged.

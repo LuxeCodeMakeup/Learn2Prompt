@@ -1,5 +1,7 @@
 # Learn2Prompt · Progress checklist
 
+[Study order and file guide](TODO.md) · [Roadmap](ROADMAP.md)
+
 Նշեք վանդակը, երբ ավարտեք համապատասխան աշխատանքը։
 
 ### [01 — Choosing how to use AI](modules/01-ai-work/README.md)

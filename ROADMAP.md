@@ -1,5 +1,7 @@
 # Learn2Prompt · Roadmap
 
+[Study order and file guide](TODO.md) · [Progress checklist](PROGRESS.md)
+
 Տևողությունները մոտավոր են։ G տառով նշված է ուղղորդվող վարժությունը, I տառով՝ ինքնուրույն վարժությունը, իսկ Q տառով՝ հարցաշարը։
 
 | Module | Prerequisite | Minutes | Practice | Project milestone | Demonstrable skill |

@@ -37,10 +37,13 @@ required = {ROOT / name for name in (
     'capstone/reference-b/sensitivity.csv', 'modules/05-git-collaboration/setup.sh',
     'modules/07-data-workflows/audit.py', 'modules/07-data-workflows/test_audit.py',
     'modules/07-data-workflows/synthetic-check.csv', 'modules/07-data-workflows/plot_notes.py',
-    'README.md', 'ROADMAP.md', 'PROGRESS.md', 'SOURCES.md', 'VERIFICATION.md',
+    'README.md', 'TODO.md', 'ROADMAP.md', 'PROGRESS.md', 'SOURCES.md', 'VERIFICATION.md',
     'prompts/README.md', 'capstone/README.md', 'AGENTS.md', 'tools/review-files.txt',
     'tools/check_structure.py', 'tools/prepare_review.py', 'tools/build_handbooks.py',
 )}
+guide = ROOT / 'TODO.md'
+for index in ('README.md', 'ROADMAP.md', 'PROGRESS.md', 'handbooks/README.md'):
+    require_links(ROOT / index, [guide])
 module_dir = ROOT / 'modules'
 modules = sorted(module_dir.glob('*/README.md'))
 check([page.parent.name[:3] for page in modules] == [f'{i:02}-' for i in range(1, 10)],
@@ -63,12 +66,13 @@ for page in modules:
                     for kind in ('reading', 'transfer', 'evidence'))
     check(len(re.findall(r'^## Worked example ', page.read_text(), re.M)) >= 2,
           f'Expected two examples for module {number}')
+    answers = [ROOT / 'solutions' / task.name for task in tasks]
+    require_links(guide, [page, pdf, summary, *tasks, *answers])
     require_links(page, [summary, *tasks])
     require_links(ROOT / 'README.md', [page])
     require_links(ROOT / 'ROADMAP.md', [page, *tasks])
     require_links(ROOT / 'PROGRESS.md', [page, summary, *tasks])
-    for task in tasks:
-        answer = ROOT / 'solutions' / task.name
+    for task, answer in zip(tasks, answers):
         require_links(task, [page, answer])
         require_links(answer, [task])
 
@@ -101,7 +105,8 @@ for path in sorted(required):
     check(path.is_file(), f'Missing {path.relative_to(ROOT)}')
 
 pages = sorted(page for page in ROOT.rglob('*.md')
-               if not any(part.startswith('.') for part in page.relative_to(ROOT).parts[:-1]))
+               if page not in {ROOT / 'TODO.local.md', ROOT / 'PROGRESS.local.md'}
+               and not any(part.startswith('.') for part in page.relative_to(ROOT).parts[:-1]))
 links = 0
 for page in pages:
     check('Authoring status' not in page.read_text(), f'Unfinished draft in {page}')

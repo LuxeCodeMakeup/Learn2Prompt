@@ -1,6 +1,6 @@
 # Illustrated PDF handbooks
 
-[Complete course PDF](Learn2Prompt.pdf) · [Course setup](../README.md) · [All seven prompt templates](../prompts/README.md)
+[Complete course PDF](Learn2Prompt.pdf) · [Study order and book pages](../TODO.md) · [Course setup](../README.md) · [All seven prompt templates](../prompts/README.md)
 
 | Module | PDF | Companion files |
 |---|---|---|

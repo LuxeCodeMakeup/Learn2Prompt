@@ -1,7 +1,7 @@
 # Learn2Prompt
 A hands-on course in prompt engineering, AI-assisted development, and vibe coding.
 
-**[Start with Module 01](modules/01-ai-work/README.md)** · [Complete illustrated PDF](handbooks/Learn2Prompt.pdf) · [Roadmap](ROADMAP.md) · [Progress checklist](PROGRESS.md)
+**[Start here · File guide and study order](TODO.md)** · [Module 01](modules/01-ai-work/README.md) · [Complete illustrated PDF](handbooks/Learn2Prompt.pdf) · [Roadmap](ROADMAP.md) · [Progress checklist](PROGRESS.md)
 
 9 modules · 19 worked examples · 18 exercises · 9 quizzes with 45 questions · 2 Python projects · 1 worked capstone and 1 independent brief
 
@@ -54,6 +54,7 @@ cd Learn2Prompt
 
 ## Course files
 
+- [TODO · File guide and study order](TODO.md)
 - [Roadmap](ROADMAP.md)
 - [Progress checklist](PROGRESS.md)
 - [Source register](SOURCES.md)

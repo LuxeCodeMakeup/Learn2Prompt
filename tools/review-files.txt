@@ -6,6 +6,7 @@ PROGRESS.md
 README.md
 ROADMAP.md
 SOURCES.md
+TODO.md
 VERIFICATION.md
 capstone/README.md
 capstone/check_handoff.py
