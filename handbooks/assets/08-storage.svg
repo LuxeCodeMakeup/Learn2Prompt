@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="374" viewBox="0 0 760 374" role="img" aria-labelledby="title desc">
+  <title id="title">Where task changes are checked and stored</title>
+  <desc id="desc">In the local tracker two command invocations directly open the same SQLite file on one computer. In a proposed online service clients send requests to a server. That server verifies identity, team and action before it changes the SQLite file on its own machine.</desc>
+  <rect width="760" height="374" rx="12" fill="#f1f5f5"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#173f51">
+    <text x="18" y="27" font-size="17" font-weight="bold">A    CURRENT TRACKER</text>
+    <text x="18" y="202" font-size="17" font-weight="bold">B    PROPOSED SERVICE</text>
+    <rect x="18" y="41" width="724" height="119" rx="9" fill="#ffffff" stroke="#9dbac8" stroke-width="1.5"/>
+    <rect x="300" y="216" width="442" height="142" rx="9" fill="#ffffff" stroke="#619b92" stroke-width="1.5"/>
+    <g font-size="14" font-weight="bold">
+      <text x="34" y="64">ONE COMPUTER</text>
+      <text x="314" y="240" fill="#175e5a">SERVER COMPUTER</text>
+    </g>
+    <g fill="#e3edf3" stroke="#9dbac8">
+      <rect x="34" y="76" width="177" height="31" rx="6"/>
+      <rect x="34" y="115" width="177" height="31" rx="6"/>
+      <rect x="18" y="242" width="140" height="42" rx="6"/>
+      <rect x="18" y="302" width="140" height="42" rx="6"/>
+    </g>
+    <g font-size="15">
+      <text x="47" y="97">CLI   /   add</text>
+      <text x="47" y="136">CLI   /   status</text>
+      <text x="32" y="268">Ani’s client</text>
+      <text x="32" y="328">Aram’s client</text>
+      <text x="292" y="96">Same local file path</text>
+      <text x="292" y="130">No user accounts</text>
+      <text x="192" y="248">Request</text>
+      <text x="192" y="310">Request</text>
+    </g>
+    <g stroke="#346573" stroke-width="2.4" fill="none" stroke-linejoin="round">
+      <path d="M211 92H243V111H534M526 104L534 111L526 118M211 131H243V111"/>
+      <path d="M158 263H311M302 256L311 263L302 270M158 323H311M302 316L311 323L302 330"/>
+    </g>
+    <rect x="315" y="250" width="168" height="94" rx="7" fill="#def0ea" stroke="#619b92"/>
+    <g fill="#175e5a" font-size="15">
+      <text x="328" y="273" font-weight="bold">Check access</text>
+      <text x="328" y="298">Identity + team</text><text x="328" y="320">Task + action</text>
+    </g>
+    <path d="M483 297H535M527 290L535 297L527 304" stroke-width="2.5" fill="none" stroke="#247164"/>
+    <text x="488" y="282" fill="#175e5a" font-size="14">Allow</text>
+    <g stroke="#396978" stroke-width="1.5" fill="#e6f0f3">
+      <path d="M543 80V132A89 14 0 0 0 721 132V80Z"/><ellipse cx="632" cy="80" rx="89" ry="14" fill="#c6dfe8"/>
+      <path d="M543 265V326A89 14 0 0 0 721 326V265Z"/><ellipse cx="632" cy="265" rx="89" ry="14" fill="#c6dfe8"/>
+    </g>
+    <g text-anchor="middle" font-size="16" font-weight="bold">
+      <text x="632" y="120">team.sqlite3</text><text x="632" y="307">team.sqlite3</text>
+    </g>
+  </g>
+</svg>

@@ -18,7 +18,7 @@ Record each transition as Pending, In Progress, Research Completed, Content Comp
 | 05 · Collaboration | Verified | Three clean local Git labs, two-parent merge and revert checked. Reviewed 19 pages. GitHub PR is a walkthrough. |
 | 06 · Debugging | Verified | Reproduced both failures and fixes, including weak checks. Reviewed 17 pages. |
 | 07 · Analysis | Verified | Both validated inputs, hand calculations and rebuilt charts passed. Clarified the missing 4 mm reading. Reviewed 19 pages. |
-| 08 · Handoff | Content Completed | Compare observed clean runs with the access plan. |
+| 08 · Handoff | Verified | Six README runs passed. Reproduced missing dependency and stale output failures. Reviewed 18 pages. |
 | 09 · Capstone | In Progress | Ran worked tracker and independent sensitivity submission. Review handoff instructions and figures. |
 | Prompts and unified book | Under Review | Verified the seven project examples. Integrate the library into the course PDF. |
 | Final distribution | Pending | Verify the complete files in a new checkout. |
