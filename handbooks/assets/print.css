@@ -33,12 +33,35 @@ figcaption, .credit {font-size:8.8pt;line-height:1.4;color:#394e5a;margin:1.4mm 
 .sources p {margin:1mm 0;}
 img {max-width:100%;height:auto;}
 p:has(>img:only-child) { margin:3mm 0 2mm; break-after:avoid; }
-#lesson { font-size:9.95pt; line-height:1.42; }
-#lesson p { margin-bottom:2mm; }
-#lesson table { margin-bottom:2mm; }
-#exercise-Q li {margin-bottom:5mm; padding-bottom:7mm; border-bottom:.5pt dotted #a2b5b8;}
+.lesson { font-size:9.95pt; line-height:1.42; }
+.lesson p { margin-bottom:2mm; }
+.lesson table { margin-bottom:2mm; }
+.exercise-Q li {margin-bottom:5mm; padding-bottom:7mm; border-bottom:.5pt dotted #a2b5b8;}
 
-#brief th:first-child, #brief td:first-child { width:9mm; white-space:nowrap; }
+:is(#brief, .brief) th:first-child, :is(#brief, .brief) td:first-child { width:9mm; white-space:nowrap; }
 .sources:has(.reference:nth-of-type(6)) { font-size:9.1pt; line-height:1.27; }
 .sources:has(.reference:nth-of-type(6)) .reference { margin:2mm 0 3mm; }
 .sources:has(.reference:nth-of-type(6)) p { margin:.7mm 0; }
+
+/* The complete edition has a linked contents page and global page numbers. */
+#contents h1 { font-size:39pt; letter-spacing:-1.4pt; margin:6mm 0 3mm; }
+#contents .subtitle { font-size:13pt; color:#31546b; line-height:1.35; margin-bottom:9mm; }
+#contents nav { margin-bottom:7mm; }
+#contents nav a { padding:3.1mm 1.2mm; display:block; text-decoration:none; color:#153d55;
+                  font-size:11.4pt; border-bottom:.5pt solid #bdd2d3; }
+#contents nav b { display:inline-block; width:13mm; color:#11726b; }
+#contents nav a::after { content:target-counter(attr(href),page); float:right; color:#11726b; }
+#contents .credit { margin-top:6mm; }
+.prompt .eyebrow { margin-bottom:5mm; }
+.prompt h2 { margin-top:7mm; }
+.sources a { overflow-wrap:anywhere; }
+
+.lesson.module-06 h1 { font-size:21pt; }
+.sources.module-06 .reference h3 { margin:1.35mm 0 .4mm; }
+.sources.module-06:has(.reference:nth-of-type(6)) .reference { margin:1.3mm 0; }
+.sources.module-06:has(.reference:nth-of-type(6)) { font-size:9pt; line-height:1.23; }
+.sources.module-06:has(.reference:nth-of-type(6)) p { margin:.54mm 0; }
+
+/* Keep the role matrix and the acceptance decision on one page. */
+.solution-I.module-08 { font-size:9.7pt; line-height:1.38; }
+.solution-I.module-08 td, .solution-I.module-08 th { padding:1.2mm 1.6mm; }

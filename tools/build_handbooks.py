@@ -13,12 +13,24 @@ from weasyprint import HTML
 ROOT = Path(__file__).resolve().parents[1]
 BOOKS = ROOT / "handbooks"
 ASSETS = BOOKS / "assets"
+
+
+def series(group, count):
+    return [f"{group}-{i:02}" for i in range(1, count + 1)]
+
+
 MODULES = {
     "01": ("01-ai-work", ["AI-01", "AI-02", "SCI-01", "SCI-02"]),
     "02": ("02-prompt-engineering", ["AI-03", "AI-04"]),
     "03": ("03-project-brief", ["REQ-01", "DB-01"]),
     "04": ("04-coding-agent", ["AI-02", "AI-05", "AI-06", "CLI-01", "CLI-02", "TEST-01"]),
+    "05": ("05-git-collaboration", series("GIT", 14) + series("GH", 4)),
+    "06": ("06-debugging", series("TEST", 5) + ["DATA-02", "DATA-03"]),
+    "07": ("07-data-workflows", ["AI-01"] + series("SCI", 6) + series("DATA", 6) + ["SHIP-01", "SHIP-02"]),
+    "08": ("08-shipping", series("SHIP", 11)),
+    "09": ("09-capstone", ["REQ-01", "AI-04", "TEST-01", "DATA-01", "SHIP-01", "CLI-02", "SCI-02"] + series("CAP", 3)),
 }
+PROMPTS = "README learning research planning implementation debugging review release".split()
 
 
 def charts(lesson):
@@ -71,51 +83,69 @@ def markdown(text):
                           input=text, text=True, capture_output=True, check=True).stdout
 
 
-def build(number):
+def module_sections(number):
     slug, ids = MODULES[number]
     module = ROOT / "modules" / slug
     lesson = module / "README.md"
-    if number == "02":
-        charts(lesson)
     sections = [(lesson,"lesson"), (ASSETS/f"{number}-reading.md","figure"),
                 (ASSETS/f"{number}-transfer.md","transfer"), (ASSETS/f"{number}-evidence.md","evidence")]
     brief = module / "brief.md"
     if brief.is_file():
         sections.insert(1, (brief, "brief"))
+    if number == "09":
+        for name in ("worked", "independent", "milestones", "rubric"):
+            sections.append((ROOT / "capstone" / f"{name}.md", f"capstone-{name}"))
     sections.extend((ROOT/"exercises"/f"{number}-{k}.md", f"exercise-{k}") for k in "GIQ")
     sections.append((module/"summary.md", "summary"))
     sections.extend((ROOT/"solutions"/f"{number}-{k}.md", f"solution-{k}") for k in "GIQ")
-    anchors = dict(sections)
-    anchors[ROOT/"SOURCES.md"] = "references"
-    paths = {}
-    def destination(match, source):
+    return sections
+
+
+def fragment_for(source, anchors, files, prefix):
+    def destination(match):
         href = match[1]
-        if href.startswith(("https://","http://","#")):
+        if href.startswith(("https://", "http://", "#")):
             return match[0]
         target = (source.parent / href).resolve()
         if not target.is_file():
             raise ValueError(f"Missing {target}")
-        key = anchors.get(target)
-        if not key:
-            key = paths.setdefault(target, f"file-{len(paths)+1}")
+        key = anchors.get(target) or files.setdefault(target, f"{prefix}file-{len(files) + 1}")
         return f'href="#{key}"'
 
-    title = lesson.read_text().splitlines()[0].removeprefix("# ")
+    def illustration(match):
+        target = (source.parent / match[1]).resolve()
+        if not target.is_file():
+            raise ValueError(f"Missing illustration {target}")
+        return f'src="{target.as_uri()}"'
+
+    fragment = markdown(source.read_text())
+    fragment = re.sub(r'href="([^"]+)"', destination, fragment)
+    fragment = re.sub(r'src="([^"]+)"', illustration, fragment)
+    return re.sub(r'(<h[1-6]) id="[^"]*"', r'\1', fragment)
+
+
+def render_module(number, book_links=None):
+    sections = module_sections(number)
+    prefix = f"m{number}-" if book_links else ""
+    anchors = dict(book_links or sections)
+    anchors[ROOT / "SOURCES.md"] = prefix + "references"
+    paths = {}
     chunks = []
     for source, anchor in sections:
-        fragment = markdown(source.read_text())
-        fragment = re.sub(r'href="([^"]+)"',lambda m: destination(m,source),fragment)
-        fragment = re.sub(r'src="([^"]+)"',lambda m: f'src="{(source.parent/m[1]).resolve().as_uri()}"',fragment)
-        # Section anchors are globally unique. Pandoc's per-file heading IDs can repeat.
-        fragment = re.sub(r'(<h[1-6]) id="[^"]*"',r'\1',fragment)
+        fragment = fragment_for(source, anchors, paths, prefix)
         if anchor == "lesson":
-            nav = ' · '.join(f'<a href="#{a}">{t}</a>' for a,t in [
-                ("figure","Illustrated notes"),("exercise-G","Practice"),("summary","Field guide"),
-                ("solution-G","Solutions"),("references","Sources")])
+            links = [("figure", "Illustrated notes"), ("exercise-G", "Practice"),
+                     ("summary", "Field guide"), ("solution-G", "Solutions"), ("references", "Sources")]
+            if number == "09":
+                links.insert(1, ("capstone-worked", "Capstone"))
+            nav = ' · '.join(f'<a href="#{prefix}{a}">{t}</a>' for a, t in links)
+            if book_links:
+                nav = '<a href="#contents">Contents</a> · ' + nav
             fragment = fragment.replace("</h1>", f'</h1><div class="jump">{nav}</div>', 1)
             fragment = f'<div class="eyebrow">Module {number}  /  Student handbook</div>' + fragment
-        chunks.append(f'<section class="major" id="{anchor}">{fragment}</section>')
+        chunks.append(f'<section class="major {anchor} module-{number}" id="{prefix}{anchor}">{fragment}</section>')
 
+    ids = MODULES[number][1]
     register = (ROOT/"SOURCES.md").read_text()
     default_date = re.search(r"^\*\*Access date unless specified\*\* — ([0-9-]+)", register, re.M)[1]
     references = []
@@ -131,16 +161,30 @@ def build(number):
         section = body.split("**Section** — ",1)[1].split("\n",1)[0].strip()
         references.append(f'<div class="reference"><h3>{key} · {escape(name)}</h3><p>{escape(section)} · {checked}</p>'
                           f'<p>{escape(excerpt)}</p><a href="{escape(url)}">{escape(url)}</a></div>')
-    appendix = '<section class="major sources" id="references"><h1>References and project files</h1>'
+    appendix = f'<section class="major sources module-{number}" id="{prefix}references"><h1>References and project files</h1>'
     appendix += '<p>Each entry gives the section and access date. Open the source to check the quoted passage.</p>'
     appendix += ''.join(references) + '<h2>Files in the course download</h2>'
     for path, anchor in paths.items():
         appendix += f'<p id="{anchor}"><code>{escape(str(path.relative_to(ROOT)))}</code></p>'
     chunks.append(appendix+'</section>')
-    html = f'<html lang="hy"><head><meta charset="utf-8"><title>Learn2Prompt · {escape(title)}</title></head><body>' + ''.join(chunks)+'</body></html>'
-    output = BOOKS / f"Learn2Prompt-{slug}.pdf"
-    HTML(string=html, base_url=ROOT.as_uri()).write_pdf(output,stylesheets=[ASSETS/"print.css"])
+    return "".join(chunks)
+
+
+def write_pdf(title, body, output):
+    html = (f'<html lang="hy"><head><meta charset="utf-8"><title>{escape(title)}</title></head>'
+            f'<body>{body}</body></html>')
+    HTML(string=html, base_url=ROOT.as_uri()).write_pdf(output, stylesheets=[ASSETS / "print.css"])
     print(output)
+
+
+def build(number):
+    slug = MODULES[number][0]
+    lesson = ROOT / "modules" / slug / "README.md"
+    if number == "02":
+        charts(lesson)
+    title = lesson.read_text().splitlines()[0].removeprefix("# ")
+    write_pdf(f"Learn2Prompt · {title}", render_module(number), BOOKS / f"Learn2Prompt-{slug}.pdf")
+    brief = lesson.with_name("brief.md")
     if brief.is_file():
         brief_html = '<html lang="en"><meta charset="utf-8"><title>Two-person assignment tracker · Project brief</title><body><section id="brief">' + markdown(brief.read_text()) + '</section></body></html>'
         document = HTML(string=brief_html).render(stylesheets=[ASSETS/"print.css"])
@@ -149,10 +193,57 @@ def build(number):
         document.write_pdf(BOOKS / f"{slug}-one-page.pdf")
 
 
+def build_course():
+    anchors = {source: f"m{number}-{key}" for number in MODULES
+               for source, key in module_sections(number)}
+    anchors.update({ROOT / "prompts" / f"{name}.md": f"prompt-{name}" for name in PROMPTS})
+    anchors[ROOT / "ROADMAP.md"] = "contents"
+    anchors[ROOT / "README.md"] = "contents"
+    links = []
+    for number, (slug, _) in MODULES.items():
+        heading = (ROOT / "modules" / slug / "README.md").read_text().splitlines()[0]
+        title = escape(heading.split(" · ", 1)[-1])
+        links.append(f'<a href="#m{number}-lesson"><b>{number}</b>{title}</a>')
+    links.append('<a href="#prompt-README"><b>+</b>Prompt library</a>')
+    front = (
+        '<section id="contents"><div class="eyebrow">Complete course  /  Student edition</div>'
+        '<h1>Learn2Prompt</h1>'
+        '<p class="subtitle">A hands-on course in prompt engineering, AI-assisted development, and vibe coding.</p>'
+        '<nav>' + "".join(links) + '</nav>'
+        '<p>Սկսեք մեկ օրինակից։ Նախ գրեք ձեր կանխատեսումը, ապա ստուգեք այն գործարկմամբ։ '
+        'Յուրաքանչյուր մոդուլի վերջում կան վարժություններ, ամփոփաթերթ և լուծումներ։ '
+        'Հրամանները գործարկեք դասընթացի ներբեռնված պատճենում։</p>'
+        '<p class="credit">Python 3.12 · Git · POSIX shell · Setup in README.md<br>'
+        'Original course materials · MIT-0 · Third-party terms and credits appear with the sources.</p></section>'
+    )
+    chapters = [render_module(n, anchors) for n in MODULES]
+    source_modules = dict(zip(PROMPTS, ("02", "03", "01", "03", "04", "06", "06", "08"), strict=True))
+    parts = []
+    files = {}
+    for name in PROMPTS:
+        anchors[ROOT / "SOURCES.md"] = f"m{source_modules[name]}-references"
+        source = ROOT / "prompts" / f"{name}.md"
+        text = fragment_for(source, anchors, files, "prompt-")
+        parts.append(f'<section class="major prompt" id="prompt-{name}">'
+                     '<div class="eyebrow">Prompt library</div>' + text + '</section>')
+    if files:
+        parts.append('<section class="major"><h1>Prompt library · Files</h1>')
+        for path, anchor in files.items():
+            parts.append(f'<p id="{anchor}"><code>{escape(str(path.relative_to(ROOT)))}</code></p>')
+        parts.append('</section>')
+    write_pdf("Learn2Prompt · Complete course", front + "".join(chapters + parts),
+              BOOKS / "Learn2Prompt.pdf")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("modules", nargs="*", help="module numbers (default: all registered handbooks)")
-    for item in parser.parse_args().modules or MODULES:
+    parser.add_argument("--course", action="store_true", help="build the integrated course from Markdown")
+    args = parser.parse_args()
+    selected = args.modules or ([] if args.course else MODULES)
+    for item in selected:
         if item not in MODULES:
             parser.error(f"Unknown handbook: {item}")
         build(item)
+    if args.course or not args.modules:
+        build_course()

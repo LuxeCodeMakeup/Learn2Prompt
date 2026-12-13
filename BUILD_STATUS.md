@@ -15,11 +15,11 @@ Record each transition as Pending, In Progress, Research Completed, Content Comp
 | Item | Status | Evidence or next action |
 |---|---|---|
 | 01–04 and Projects A/B | Verified | Recovered clean local main at 0cb3693. |
-| 05 · Collaboration | Research Completed | Reproduce the conflict and reversal in a local training repository. |
-| 06 · Debugging | Research Completed | Check both weak and strong assertions against faulty code. |
-| 07 · Analysis | Research Completed | Compare raw rows independently and check conditional uncertainty. |
-| 08 · Handoff | Research Completed | Rechecked permissions and ran both README workflows. |
-| 09 · Capstone | Research Completed | Verified reproducibility, arithmetic and leave-one-out references. |
-| Prompts and unified book | In Progress | Apply verified prompt design and evaluation guidance to project cases. |
+| 05 · Collaboration | Under Review | Verified both lab clones and the PR walkthrough. Check final handbook. |
+| 06 · Debugging | Content Completed | Both fault injections replayed. Confirm print navigation. |
+| 07 · Analysis | Content Completed | Audit the two synthetic fixtures and inspect the chart. |
+| 08 · Handoff | Content Completed | Compare observed clean runs with the access plan. |
+| 09 · Capstone | In Progress | Ran worked tracker and independent sensitivity submission. Review handoff instructions and figures. |
+| Prompts and unified book | Under Review | Verified the seven project examples. Integrate the library into the course PDF. |
 | Final distribution | Pending | Verify the complete files in a new checkout. |
 | GitHub | Blocked | Account connected. GitHub returned 404 for the destination and 403 for creation. Preserve local delivery. |
