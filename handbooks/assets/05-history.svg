@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="327" viewBox="0 0 780 327" role="img" aria-labelledby="historyTitle historyDescription">
+  <title id="historyTitle">Seven commits from the initial copy through the correction</title>
+  <desc id="historyDescription">Root S branches to Aram’s A on main and Ani’s U on units. Both are parents of M. The units branch then contains X, the wrong unit, followed by R, the review note, and V, the reversal of X. The final PR comparison goes from A to V.</desc>
+  <rect width="780" height="327" rx="14" fill="#f0f5f6"/>
+  <g font-family="DejaVu Sans,sans-serif" fill="#173f51">
+    <g font-size="16" font-weight="bold">
+      <text x="23" y="31">SHARED HISTORY</text>
+      <text x="755" y="31" text-anchor="end" font-weight="normal">After the final push</text>
+    </g>
+    <rect x="23" y="56" width="91" height="34" rx="17" fill="#173f51"/>
+    <rect x="23" y="164" width="91" height="34" rx="17" fill="#12675c"/>
+    <g fill="#fff" font-size="16" text-anchor="middle" font-weight="bold">
+      <text x="68" y="79">main</text><text x="68" y="187">units</text>
+    </g>
+    <g stroke-width="4" fill="none">
+      <path d="M155 73H260C308 73 311 181 365 181" stroke="#245267"/>
+      <path d="M155 73C202 73 204 181 260 181H707" stroke="#147465"/>
+    </g>
+    <g stroke="white" stroke-width="3">
+      <circle cx="155" cy="73" r="21" fill="#173f51"/>
+      <circle cx="260" cy="73" r="21" fill="#173f51"/>
+      <circle cx="260" cy="181" r="21" fill="#12675c"/>
+      <circle cx="365" cy="181" r="21" fill="#12675c"/>
+      <circle cx="478" cy="181" r="21" fill="#9c4f21"/>
+      <circle cx="592" cy="181" r="21" fill="#12675c"/>
+      <circle cx="707" cy="181" r="21" fill="#12675c"/>
+    </g>
+    <g fill="#fff" font-size="17" text-anchor="middle" font-weight="bold">
+      <text x="155" y="79">S</text><text x="260" y="79">A</text>
+      <text x="260" y="187">U</text><text x="365" y="187">M</text>
+      <text x="478" y="187">X</text><text x="592" y="187">R</text><text x="707" y="187">V</text>
+    </g>
+    <g font-size="15.5" text-anchor="middle">
+      <text x="154" y="119">Start</text>
+      <text x="260" y="119">Sensor A</text>
+      <text x="260" y="226">Unit N</text><text x="365" y="226">Merge</text>
+      <text x="478" y="226" fill="#873e17">Unit mN</text><text x="592" y="226">Reviewer</text>
+      <text x="707" y="226">Revert X</text>
+    </g>
+    <rect x="382" y="52" width="371" height="78" rx="8" fill="#fff"/>
+    <text x="404" y="82" font-size="16" font-weight="bold" fill="#105e52">What survives at V?</text>
+    <text x="404" y="109" font-size="16">Sensor A (N) and the reviewer note</text>
+    <path d="M25 249H755" stroke="#b4c9cd"/>
+    <g font-size="16">
+      <text x="25" y="279" font-weight="bold">PR comparison</text>
+      <text x="202" y="279">A to V</text>
+      <text x="370" y="279" font-weight="bold">Commits unique to units</text>
+      <text x="624" y="279">U, M, X, R, V</text>
+      <text x="25" y="308" fill="#455f6a">Letters are diagram labels. Use real commit IDs in Git commands.</text>
+    </g>
+  </g>
+</svg>

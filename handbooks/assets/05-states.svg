@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="340" viewBox="0 0 780 340" role="img" aria-labelledby="stateTitle stateDescription">
+  <title id="stateTitle">What goes into the next commit?</title>
+  <desc id="stateDescription">Task 1 starts without a unit. Ani stages N, then changes the working file to mN. The index still contains N. The staged diff compares HEAD with the index. The unstaged diff compares the index with the working file.</desc>
+  <rect width="780" height="340" rx="14" fill="#f0f5f6"/>
+  <g font-family="DejaVu Sans,sans-serif" fill="#173f51">
+    <text x="23" y="33" font-size="16" font-weight="bold">TASK.CSV</text>
+    <text x="142" y="33" font-size="16">Title ending after each operation</text>
+    <rect x="648" y="12" width="109" height="31" rx="15" fill="#173f51"/>
+    <text x="702" y="33" font-size="16" fill="white" text-anchor="middle">ID 1</text>
+    <rect x="22" y="57" width="736" height="186" rx="7" fill="#fff"/>
+    <rect x="388" y="57" width="179" height="186" rx="7" fill="#d6ede6"/>
+    <rect x="576" y="195" width="173" height="41" rx="6" fill="#f9e4d4"/>
+    <path d="M34 99H747M34 146H747M34 191H747" stroke="#b5cbd1" fill="none"/>
+    <g font-weight="bold" font-size="16">
+      <text x="37" y="84">Operation</text>
+      <g text-anchor="middle">
+        <text x="296" y="84">HEAD</text>
+        <text x="478" y="84" fill="#105e52">Index</text>
+        <text x="663" y="84">Working tree</text>
+      </g>
+    </g>
+    <g font-size="16">
+      <text x="37" y="128">1   Edit</text>
+      <text x="37" y="174">2   Stage</text>
+      <text x="37" y="221">3   Edit again</text>
+    </g>
+    <g font-family="DejaVu Sans Mono,monospace" font-size="17" text-anchor="middle">
+      <g fill="#445e68">
+        <text x="296" y="128">sensor</text>
+        <text x="296" y="174">sensor</text>
+        <text x="296" y="221">sensor</text>
+        <text x="478" y="128">sensor</text>
+      </g>
+      <g fill="#105e52" font-weight="bold">
+        <text x="663" y="128">sensor (N)</text>
+        <text x="663" y="174">sensor (N)</text>
+        <text x="478" y="174">sensor (N)</text>
+        <text x="478" y="221">sensor (N)</text>
+      </g>
+      <text x="663" y="221" fill="#8c3f10" font-weight="bold">sensor (mN)</text>
+    </g>
+    <g fill="none" stroke-width="2.6">
+      <path d="M296 250V267H466V250" stroke="#147062"/>
+      <path d="M490 250V267H663V250" stroke="#9c4f21"/>
+    </g>
+    <text x="39" y="275" font-weight="bold" font-size="16">Compare row 3</text>
+    <text x="39" y="302" font-family="DejaVu Sans Mono,monospace" font-size="17">MM task.csv</text>
+    <g text-anchor="middle" font-size="16">
+      <text x="381" y="294" fill="#105e52" font-weight="bold">git diff --staged</text>
+      <text x="381" y="318">add (N)</text>
+      <text x="577" y="294" fill="#8c3f10" font-weight="bold">git diff</text>
+      <text x="577" y="318">(N) to (mN)</text>
+    </g>
+  </g>
+</svg>

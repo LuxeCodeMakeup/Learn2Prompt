@@ -15,7 +15,7 @@ Record each transition as Pending, In Progress, Research Completed, Content Comp
 | Item | Status | Evidence or next action |
 |---|---|---|
 | 01–04 and Projects A/B | Verified | Recovered clean local main at 0cb3693. |
-| 05 · Collaboration | Under Review | Verified both lab clones and the PR walkthrough. Check final handbook. |
+| 05 · Collaboration | Verified | Three clean local Git labs, two-parent merge and revert checked. Reviewed 19 pages. GitHub PR is a walkthrough. |
 | 06 · Debugging | Content Completed | Both fault injections replayed. Confirm print navigation. |
 | 07 · Analysis | Content Completed | Audit the two synthetic fixtures and inspect the chart. |
 | 08 · Handoff | Content Completed | Compare observed clean runs with the access plan. |
