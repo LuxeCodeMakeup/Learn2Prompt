@@ -17,9 +17,9 @@ Record each transition as Pending, In Progress, Research Completed, Content Comp
 | 01–04 and Projects A/B | Verified | Recovered clean local main at 0cb3693. |
 | 05 · Collaboration | Verified | Three clean local Git labs, two-parent merge and revert checked. Reviewed 19 pages. GitHub PR is a walkthrough. |
 | 06 · Debugging | Verified | Reproduced both failures and fixes, including weak checks. Reviewed 17 pages. |
-| 07 · Analysis | Verified | Both validated inputs, hand calculations and rebuilt charts passed. Clarified the missing 4 mm reading. Reviewed 19 pages. |
+| 07 · Analysis | Verified | Repaired two false passes on truncated and oversized CSV records. Both regression tests and both fixtures passed. Reviewed 19 pages. |
 | 08 · Handoff | Verified | Six README runs passed. Reproduced missing dependency and stale output failures. Reviewed 18 pages. |
-| 09 · Capstone | In Progress | Ran worked tracker and independent sensitivity submission. Review handoff instructions and figures. |
+| 09 · Capstone | Under Review | Tracker and sensitivity replays passed. Repaired and reran the handoff README. Verify illustrated print layout. |
 | Prompts and unified book | Under Review | Verified the seven project examples. Integrate the library into the course PDF. |
 | Final distribution | Pending | Verify the complete files in a new checkout. |
 | GitHub | Blocked | Account connected. GitHub returned 404 for the destination and 403 for creation. Preserve local delivery. |
