@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="356" viewBox="0 0 760 356" role="img" aria-labelledby="t d">
+  <title id="t">Trace a 2 mm reading through the synthetic CSV</title>
+  <desc id="d">The before value at 2 mm is 132 MPa. Following row order leads to the second after reading, 112 MPa at 0 mm. Matching the position finds the fifth after reading at 2 mm, 102 MPa, which gives a difference of minus 30 MPa.</desc>
+  <rect width="760" height="356" rx="12" fill="#edf3f5"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#173f51">
+    <g font-size="16" font-weight="bold">
+      <text x="22" y="33">Before / 2 mm</text>
+      <text x="250" y="33">After / CSV order</text>
+      <text x="533" y="33">After − before</text>
+    </g>
+    <rect x="20" y="134" width="164" height="85" rx="8" fill="#173f51"/>
+    <g text-anchor="middle" fill="white">
+      <text x="102" y="165" font-size="16">Position 2 mm</text>
+      <text x="102" y="196" font-weight="bold" font-size="20">132 MPa</text>
+    </g>
+    <rect x="246" y="48" width="233" height="260" rx="6" fill="#fff"/>
+    <rect x="246" y="93" width="233" height="41" rx="6" fill="#fce9dc" stroke="#a04922" stroke-width="1.5"/>
+    <rect x="246" y="222" width="233" height="41" rx="6" fill="#dcf2ee" stroke="#1d786a" stroke-width="1.5"/>
+    <g font-size="16" text-anchor="middle">
+      <g fill="#516675">
+        <text x="268" y="76">1</text><text x="268" y="119">2</text>
+        <text x="268" y="162">3</text><text x="268" y="205">4</text>
+        <text x="268" y="248">5</text><text x="268" y="291">6</text>
+      </g>
+      <text x="332" y="76">8 mm</text><text x="422" y="76">70 MPa</text>
+      <g fill="#883819" font-weight="bold">
+        <text x="332" y="119">0 mm</text><text x="422" y="119">112 MPa</text>
+      </g>
+      <text x="332" y="162">6 mm</text><text x="422" y="162">93 MPa</text>
+      <text x="332" y="205">10 mm</text><text x="422" y="205">64 MPa</text>
+      <g fill="#105c50" font-weight="bold">
+        <text x="332" y="248">2 mm</text><text x="422" y="248">102 MPa</text>
+      </g>
+      <text x="332" y="291">4 mm</text><text x="422" y="291">missing</text>
+    </g>
+    <g fill="none" stroke-width="3">
+      <path d="M184 157C208 157 207 113 240 113M479 113H522" stroke="#a04922" stroke-dasharray="6 4"/>
+      <path d="M184 193C208 193 207 242 240 242M479 242H522" stroke="#1d786a"/>
+      <path d="M231 106L240 113L231 120M512 106L521 113L512 120" stroke="#a04922"/>
+      <path d="M231 235L240 242L231 249M512 235L521 242L512 249" stroke="#1d786a"/>
+    </g>
+    <g fill="#883819">
+      <text x="534" y="94" font-size="16" font-weight="bold">By row / wrong</text>
+      <text x="534" y="120" font-size="18">112 − 132</text>
+      <text x="534" y="148" font-size="20" font-weight="bold">−20 MPa</text>
+    </g>
+    <g fill="#105c50">
+      <text x="534" y="222" font-size="16" font-weight="bold">By position / correct</text>
+      <text x="534" y="249" font-size="18">102 − 132</text>
+      <text x="534" y="277" font-size="20" font-weight="bold">−30 MPa</text>
+    </g>
+    <text x="22" y="339" font-size="15" fill="#435965">Synthetic data  /  Project B</text>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="314" viewBox="0 0 760 314" role="img" aria-labelledby="t d">
+  <title id="t">What a selected-row check misses</title>
+  <desc id="d">After status 2 done, the faulty tracker changes both of Ani’s tasks to done. Comparing task 2 alone passes. Comparing both rows exposes task 1, which should still be todo.</desc>
+  <rect width="760" height="314" rx="12" fill="#edf3f5"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#173f51">
+    <text x="24" y="36" font-size="21" font-weight="bold">Ani’s tasks</text>
+    <text x="735" y="35" text-anchor="end" font-size="18" font-family="DejaVu Sans Mono, monospace">status 2 done</text>
+    <rect x="22" y="55" width="716" height="42" rx="5" fill="#173f51"/>
+    <g font-size="16" fill="#fff" font-weight="bold">
+      <text x="38" y="82">ID / Task</text>
+      <text x="265" y="82" text-anchor="middle">Before</text>
+      <text x="453" y="82" text-anchor="middle">Faulty output</text>
+      <text x="649" y="82" text-anchor="middle">Expected</text>
+    </g>
+    <rect x="22" y="103" width="716" height="51" rx="5" fill="#fff"/>
+    <rect x="22" y="161" width="716" height="51" rx="5" fill="#fff"/>
+    <rect x="355" y="106" width="367" height="45" rx="6" fill="#fce9dc" stroke="#a04922" stroke-width="1.5"/>
+    <rect x="355" y="164" width="367" height="45" rx="6" fill="#dcf2ee" stroke="#1d786a" stroke-width="1.5"/>
+    <g font-size="17">
+      <text x="38" y="135">1 / Calibrate</text>
+      <text x="38" y="193">2 / Plot</text>
+    </g>
+    <g font-family="DejaVu Sans Mono, monospace" text-anchor="middle" font-size="19">
+      <text x="265" y="135">todo</text>
+      <text x="265" y="193">todo</text>
+      <g fill="#883819" font-weight="bold">
+        <text x="453" y="135">done</text><text x="551" y="135">≠</text><text x="649" y="135">todo</text>
+      </g>
+      <g fill="#105c50" font-weight="bold">
+        <text x="453" y="193">done</text><text x="551" y="193">=</text><text x="649" y="193">done</text>
+      </g>
+    </g>
+    <path d="M24 235H734" stroke="#b2c7cd" stroke-width="1.5"/>
+    <g font-size="17">
+      <text x="38" y="263">Check task 2</text>
+      <text x="38" y="291">Check both tasks</text>
+      <text x="358" y="263" fill="#105c50" font-weight="bold">PASS</text>
+      <text x="358" y="291" fill="#883819" font-weight="bold">FAIL</text>
+      <text x="452" y="263">Task 2 matches.</text>
+      <text x="452" y="291">Task 1 changed too.</text>
+    </g>
+  </g>
+</svg>
