@@ -19,7 +19,7 @@ Record each transition as Pending, In Progress, Research Completed, Content Comp
 | 06 · Debugging | Verified | Reproduced both failures and fixes, including weak checks. Reviewed 17 pages. |
 | 07 · Analysis | Verified | Repaired two false passes on truncated and oversized CSV records. Both regression tests and both fixtures passed. Reviewed 19 pages. |
 | 08 · Handoff | Verified | Six README runs passed. Reproduced missing dependency and stale output failures. Reviewed 18 pages. |
-| 09 · Capstone | Under Review | Tracker and sensitivity replays passed. Repaired and reran the handoff README. Verify illustrated print layout. |
+| 09 · Capstone | Verified | Seven tracker checks, deliberate duplicate-title fault and recovery. Verified 14-file handoff, six new tests and all five means. Reviewed 28 pages. |
 | Prompts and unified book | Under Review | Verified the seven project examples. Integrate the library into the course PDF. |
 | Final distribution | Pending | Verify the complete files in a new checkout. |
 | GitHub | Blocked | Account connected. GitHub returned 404 for the destination and 403 for creation. Preserve local delivery. |

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="348" viewBox="0 0 760 348" role="img" aria-labelledby="t d">
+  <title id="t">Synthetic stress changes before and after omitting the 6 mm pair</title>
+  <desc id="d">At 0, 2, 6, 8 and 10 mm the changes are minus 36, minus 30, plus 5, minus 14 and minus 8 MPa. The final value at 4 mm is missing. Omitting the only positive change moves the mean from minus 16.60 to minus 22.00 MPa.</desc>
+  <rect width="760" height="348" rx="12" fill="#edf3f5"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#173f51">
+    <g font-size="16" font-weight="bold">
+      <text x="20" y="32">Position</text>
+      <text x="270" y="32" text-anchor="middle">After − before (MPa)</text>
+      <text x="470" y="32">Mean change (MPa)</text>
+    </g>
+    <rect x="18" y="48" width="432" height="264" rx="6" fill="white"/>
+    <rect x="22" y="176" width="424" height="37" rx="5" fill="#fce9dc" stroke="#a04922" stroke-width="1.5"/>
+    <path d="M175 56V288M235 56V288M295 56V288" stroke="#c4d3d8" stroke-dasharray="4 4"/>
+    <g font-size="16" text-anchor="end">
+      <text x="85" y="77">0 mm</text><text x="85" y="118">2 mm</text>
+      <text x="85" y="159">4 mm</text>
+      <text x="85" y="200" fill="#883819" font-weight="bold">6 mm</text>
+      <text x="85" y="241">8 mm</text><text x="85" y="282">10 mm</text>
+    </g>
+    <g fill="#1d786a">
+      <rect x="139" y="62" width="216" height="19"/>
+      <rect x="175" y="103" width="180" height="19"/>
+      <rect x="271" y="226" width="84" height="19"/>
+      <rect x="307" y="267" width="48" height="19"/>
+    </g>
+    <rect x="355" y="185" width="30" height="19" fill="#a04922"/>
+    <path d="M355 56V288" stroke="#173f51" stroke-width="1.6"/>
+    <g font-size="16" font-weight="bold" text-anchor="end">
+      <text x="132" y="77">−36</text><text x="168" y="118">−30</text>
+      <text x="264" y="241">−14</text><text x="300" y="282">−8</text>
+      <text x="422" y="200" fill="#883819">+5</text>
+    </g>
+    <rect x="122" y="140" width="211" height="27" rx="4" fill="#edf3f5"/>
+    <text x="228" y="159" font-size="16" text-anchor="middle">Missing final value</text>
+    <g font-size="15" fill="#435965" text-anchor="middle">
+      <text x="175" y="305">−30</text><text x="235" y="305">−20</text>
+      <text x="295" y="305">−10</text><text x="355" y="305">0</text>
+    </g>
+    <rect x="470" y="48" width="270" height="121" rx="7" fill="#173f51"/>
+    <rect x="470" y="190" width="270" height="122" rx="7" fill="#dcf2ee" stroke="#1d786a" stroke-width="1.5"/>
+    <path d="M446 195H458V242H469M461 234L469 242L461 250" stroke="#a04922" stroke-width="2.5" fill="none"/>
+    <g text-anchor="middle">
+      <g fill="white">
+        <text x="605" y="78" font-weight="bold" font-size="17">All complete pairs</text>
+        <text x="605" y="111" font-size="20">−83 ÷ 5</text>
+        <text x="605" y="147" font-size="24" font-weight="bold">−16.60 MPa</text>
+      </g>
+      <g fill="#105c50">
+        <text x="605" y="220" font-weight="bold" font-size="17">Omit 6 mm</text>
+        <text x="605" y="253" font-size="20">−88 ÷ 4</text>
+        <text x="605" y="290" font-size="24" font-weight="bold">−22.00 MPa</text>
+      </g>
+    </g>
+    <text x="20" y="337" font-size="15" fill="#435965">Synthetic data  /  Project B</text>
+  </g>
+</svg>

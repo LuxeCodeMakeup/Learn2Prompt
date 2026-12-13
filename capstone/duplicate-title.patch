@@ -1,0 +1,13 @@
+--- tracker.py
++++ tracker.py
+@@ -86,7 +86,9 @@
+     if args.command == "assign":
+         cursor = db.execute("UPDATE tasks SET owner = ? WHERE id = ?", (args.owner, args.id))
+     else:
+-        cursor = db.execute("UPDATE tasks SET status = ? WHERE id = ?", (args.status, args.id))
++        cursor = db.execute("UPDATE tasks SET status = ? WHERE id = "
++            "(SELECT MAX(id) FROM tasks WHERE title = "
++            "(SELECT title FROM tasks WHERE id = ?))", (args.status, args.id))
+     if cursor.rowcount == 0:
+         raise ValueError(f"task {args.id} does not exist")
+     return f"Updated task {args.id}."

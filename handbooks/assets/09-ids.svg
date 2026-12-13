@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350" role="img" aria-labelledby="t d">
+  <title id="t">Two tasks named Review notes</title>
+  <desc id="d">Both tasks start with Ani. The reference starts and finishes ID 1. The faulty copy starts and finishes ID 2. Both transfer ID 1 to Aram. The team count is identical, but the completed task belongs to Aram in the reference and Ani in the faulty copy.</desc>
+  <rect width="760" height="350" rx="12" fill="#edf3f5"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#173f51">
+    <g font-size="18" font-weight="bold">
+      <text x="22" y="34">ID 1  /  Review notes</text>
+      <text x="738" y="34" text-anchor="end">ID 2  /  Review notes</text>
+    </g>
+    <rect x="20" y="53" width="720" height="62" rx="6" fill="#173f51"/>
+    <g fill="#fff" font-size="16" font-weight="bold">
+      <text x="35" y="90">Command</text>
+      <g text-anchor="middle">
+        <text x="342" y="77">Reference</text>
+        <text x="605" y="77">Faulty copy</text>
+        <text x="278" y="102">ID 1</text><text x="406" y="102">ID 2</text>
+        <text x="541" y="102">ID 1</text><text x="669" y="102">ID 2</text>
+      </g>
+    </g>
+    <path d="M210 62V106M474 62V106" stroke="#a9c6cc" stroke-width="1.5"/>
+    <g fill="#fff">
+      <rect x="20" y="119" width="720" height="37" rx="5"/>
+      <rect x="20" y="160" width="720" height="37" rx="5"/>
+      <rect x="20" y="201" width="720" height="37" rx="5"/>
+      <rect x="20" y="242" width="720" height="37" rx="5"/>
+    </g>
+    <path d="M210 119V279M474 119V279" stroke="#b2c7cd" stroke-width="1.5"/>
+    <g stroke-width="1.5">
+      <rect x="218" y="162" width="120" height="33" rx="5" fill="#dcf2ee" stroke="#1d786a"/>
+      <rect x="609" y="162" width="120" height="33" rx="5" fill="#fce9dc" stroke="#a04922"/>
+      <rect x="218" y="244" width="120" height="33" rx="5" fill="#dcf2ee" stroke="#1d786a"/>
+      <rect x="609" y="244" width="120" height="33" rx="5" fill="#fce9dc" stroke="#a04922"/>
+    </g>
+    <text x="35" y="143" font-size="16">After both adds</text>
+    <g font-family="DejaVu Sans Mono, monospace" font-size="16">
+      <text x="35" y="184">status 1 doing</text>
+      <text x="35" y="225">assign 1 Aram</text>
+      <text x="35" y="266">status 1 done</text>
+    </g>
+    <g text-anchor="middle" font-size="16">
+      <text x="278" y="143">Ani · todo</text><text x="406" y="143">Ani · todo</text>
+      <text x="541" y="143">Ani · todo</text><text x="669" y="143">Ani · todo</text>
+      <text x="406" y="184">Ani · todo</text><text x="541" y="184">Ani · todo</text>
+      <text x="278" y="225">Aram · doing</text><text x="406" y="225">Ani · todo</text>
+      <text x="541" y="225">Aram · todo</text><text x="669" y="225">Ani · doing</text>
+      <text x="406" y="266">Ani · todo</text><text x="541" y="266">Aram · todo</text>
+      <g fill="#105c50" font-weight="bold">
+        <text x="278" y="184">Ani · doing</text><text x="278" y="266">Aram · done</text>
+      </g>
+      <g fill="#883819" font-weight="bold">
+        <text x="669" y="184">Ani · doing</text><text x="669" y="266">Ani · done</text>
+      </g>
+    </g>
+    <path d="M20 294H740" stroke="#b2c7cd" stroke-width="1.5"/>
+    <g font-size="17" font-weight="bold">
+      <text x="35" y="327">Team</text>
+      <text x="342" y="327" text-anchor="middle">1 todo  /  1 done</text>
+      <text x="605" y="327" text-anchor="middle">1 todo  /  1 done</text>
+    </g>
+  </g>
+</svg>
