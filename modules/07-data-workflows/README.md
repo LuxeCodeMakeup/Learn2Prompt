@@ -184,7 +184,7 @@ State one limitation and list any checks you could not execute.
    | 8 | 84 | 70 | −14 |
    | 10 | 72 | 64 | −8 |
 
-   **Paired mean**-ը ամբողջական զույգերի փոփոխությունների միջինն է։ Յուրաքանչյուր զույգին նույն կշիռն ենք տալիս։ Գումարը `−36 − 30 + 5 − 14 − 8 = −83 MPa` է։ Հինգ զույգի միջինը `−83 / 5 = −16.60 MPa` է։ 4 mm դիրքի 115 MPa արժեքը պահպանվում է աղյուսակում։ Այն միջինին չի մասնակցում։ Եթե զույգ չկա, միջինը որոշված չէ։
+   **Paired mean**-ն ամբողջական զույգերի փոփոխությունների միջինն է։ Յուրաքանչյուր զույգին նույն կշիռն ենք տալիս։ Գումարը `−36 − 30 + 5 − 14 − 8 = −83 MPa` է։ Հինգ զույգի միջինը `−83 / 5 = −16.60 MPa` է։ 4 mm դիրքի 115 MPa արժեքը պահպանվում է աղյուսակում։ Այն միջինին չի մասնակցում։ Եթե զույգ չկա, միջինը որոշված չէ։
 
 4. **Run an independent check.** Use [audit.py](audit.py) after validation. It reads the raw rows again, searches each state separately and compares every exported value. It imports no Project B code.
 
@@ -197,7 +197,7 @@ State one limitation and list any checks you could not execute.
    Sum = -83 MPa. Mean = -16.60 MPa.
    ```
 
-   Այս ստուգումը նախատեսված է մոդուլի երկու փոքր աղյուսակների համար։ Այն թվերը կարդում է տասնորդական տեսքով։ Ծրագրի սխալը ավելի հեշտ է նկատել, երբ սպասվող պատասխանը ստանում եք առանձին հաշվարկից։ [Why the denominator matters](../../handbooks/assets/07-transfer.md)
+   Այս ստուգումը նախատեսված է մոդուլի երկու փոքր աղյուսակների համար։ Այն թվերը կարդում է տասնորդական տեսքով։ Ծրագրի սխալն ավելի հեշտ է նկատել, երբ սպասվող պատասխանը ստանում եք առանձին հաշվարկից։ [Why the denominator matters](../../handbooks/assets/07-transfer.md)
 
 ### Evaluate the prompt response
 

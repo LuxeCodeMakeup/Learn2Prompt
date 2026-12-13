@@ -65,3 +65,13 @@ p:has(>img:only-child) { margin:3mm 0 2mm; break-after:avoid; }
 /* Keep the role matrix and the acceptance decision on one page. */
 .solution-I.module-08 { font-size:9.7pt; line-height:1.38; }
 .solution-I.module-08 td, .solution-I.module-08 th { padding:1.2mm 1.6mm; }
+
+/* Group the capstone acceptance decision with its scoring criteria. */
+.lesson.module-09 { font-size:9.65pt; line-height:1.36; }
+.lesson.module-09 h2 { margin-top:4mm; }
+.lesson.module-09 p { margin:1.45mm 0; }
+.lesson.module-09 pre { margin:2mm 0; }
+.capstone-rubric { font-size:9.6pt; line-height:1.34; }
+.capstone-rubric td, .capstone-rubric th { padding:1.2mm 1.6mm; }
+.capstone-rubric li { margin-bottom:.6mm; }
+.capstone-milestones h2:last-of-type { break-before:page; }

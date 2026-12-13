@@ -1,7 +1,7 @@
 """Build the illustrated Learn2Prompt handbooks from the course Markdown."""
 import argparse
 import csv
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 import re
 import subprocess
@@ -157,8 +157,8 @@ def render_module(number, book_links=None):
         date = re.search(r"\*\*Access date\*\* — (\d{4}-\d{2}-\d{2})", body)
         checked = date[1] if date else default_date
         url = re.search(r'\[Open source\]\((.*?)\)',body)[1]
-        excerpt = body.split("**Excerpt** — ",1)[1].split("\n",1)[0]
-        section = body.split("**Section** — ",1)[1].split("\n",1)[0].strip()
+        excerpt = unescape(body.split("**Excerpt** — ",1)[1].split("\n",1)[0])
+        section = body.split("**Section** — ",1)[1].split("\n",1)[0].strip().removesuffix(chr(92))
         references.append(f'<div class="reference"><h3>{key} · {escape(name)}</h3><p>{escape(section)} · {checked}</p>'
                           f'<p>{escape(excerpt)}</p><a href="{escape(url)}">{escape(url)}</a></div>')
     appendix = f'<section class="major sources module-{number}" id="{prefix}references"><h1>References and project files</h1>'
@@ -217,20 +217,20 @@ def build_course():
         'Original course materials · MIT-0 · Third-party terms and credits appear with the sources.</p></section>'
     )
     chapters = [render_module(n, anchors) for n in MODULES]
-    source_modules = dict(zip(PROMPTS, ("02", "03", "01", "03", "04", "06", "06", "08"), strict=True))
+    source_modules = {
+        "README": "02", "learning": "03", "research": "01", "planning": "03",
+        "implementation": "04", "debugging": "06", "review": "06", "release": "08",
+    }
     parts = []
-    files = {}
     for name in PROMPTS:
+        files = {}
         anchors[ROOT / "SOURCES.md"] = f"m{source_modules[name]}-references"
         source = ROOT / "prompts" / f"{name}.md"
-        text = fragment_for(source, anchors, files, "prompt-")
+        text = fragment_for(source, anchors, files, f"prompt-{name}-")
+        for path, anchor in files.items():
+            text += f'<p class="credit" id="{anchor}">File in download · <code>{escape(str(path.relative_to(ROOT)))}</code></p>'
         parts.append(f'<section class="major prompt" id="prompt-{name}">'
                      '<div class="eyebrow">Prompt library</div>' + text + '</section>')
-    if files:
-        parts.append('<section class="major"><h1>Prompt library · Files</h1>')
-        for path, anchor in files.items():
-            parts.append(f'<p id="{anchor}"><code>{escape(str(path.relative_to(ROOT)))}</code></p>')
-        parts.append('</section>')
     write_pdf("Learn2Prompt · Complete course", front + "".join(chapters + parts),
               BOOKS / "Learn2Prompt.pdf")
 

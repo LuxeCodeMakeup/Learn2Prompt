@@ -29,7 +29,14 @@ def require_links(page, files):
 
 
 required = {ROOT / name for name in (
-    '.gitignore', 'LICENSE',
+    '.gitignore', 'LICENSE', 'BUILD_STATUS.md', 'handbooks/README.md',
+    'handbooks/Learn2Prompt.pdf', 'handbooks/03-project-brief-one-page.pdf',
+    'capstone/check_handoff.py', 'capstone/duplicate-title.patch',
+    'capstone/reference-b/README.md', 'capstone/reference-b/evidence.md',
+    'capstone/reference-b/sensitivity.py', 'capstone/reference-b/test_sensitivity.py',
+    'capstone/reference-b/sensitivity.csv', 'modules/05-git-collaboration/setup.sh',
+    'modules/07-data-workflows/audit.py', 'modules/07-data-workflows/test_audit.py',
+    'modules/07-data-workflows/synthetic-check.csv', 'modules/07-data-workflows/plot_notes.py',
     'README.md', 'ROADMAP.md', 'PROGRESS.md', 'SOURCES.md', 'VERIFICATION.md',
     'prompts/README.md', 'capstone/README.md', 'AGENTS.md', 'tools/review-files.txt',
     'tools/check_structure.py', 'tools/prepare_review.py', 'tools/build_handbooks.py',
@@ -48,6 +55,14 @@ for page in modules:
     summary = page.with_name('summary.md')
     tasks = [ROOT / 'exercises' / f'{number}-{kind}.md' for kind in ('G', 'I', 'Q')]
     required.add(summary)
+    pdf = ROOT / 'handbooks' / f'Learn2Prompt-{page.parent.name}.pdf'
+    required.add(pdf)
+    require_links(ROOT / 'handbooks' / 'README.md', [page, pdf])
+    require_links(ROOT / 'README.md', [pdf])
+    required.update(ROOT / 'handbooks' / 'assets' / f'{number}-{kind}.md'
+                    for kind in ('reading', 'transfer', 'evidence'))
+    check(len(re.findall(r'^## Worked example ', page.read_text(), re.M)) >= 2,
+          f'Expected two examples for module {number}')
     require_links(page, [summary, *tasks])
     require_links(ROOT / 'README.md', [page])
     require_links(ROOT / 'ROADMAP.md', [page, *tasks])
@@ -76,6 +91,12 @@ for folder, names in (
     required.update(pages)
     require_links(ROOT / folder / 'README.md', pages)
 
+for template in (ROOT / 'prompts').glob('*.md'):
+    if template.name == 'README.md':
+        continue
+    for heading in ('When to use', 'Reusable template', 'Filled-in example', 'Check the output'):
+        check('## ' + heading in template.read_text(), f'{template.name} lacks {heading}')
+
 for path in sorted(required):
     check(path.is_file(), f'Missing {path.relative_to(ROOT)}')
 
@@ -83,6 +104,7 @@ pages = sorted(page for page in ROOT.rglob('*.md')
                if not any(part.startswith('.') for part in page.relative_to(ROOT).parts[:-1]))
 links = 0
 for page in pages:
+    check('Authoring status' not in page.read_text(), f'Unfinished draft in {page}')
     for target in destinations(page):
         links += 1
         check(target.is_relative_to(ROOT) and target.is_file(),

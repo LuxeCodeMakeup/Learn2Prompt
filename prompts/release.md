@@ -32,6 +32,6 @@ Report whether earlier work was preserved and what the recipient needs.
 2. Confirm six positions, five complete pairs and one absent delta at 4 mm.
 3. Check that the second run protects the first output directory.
 
-Հաշվետվության մեջ սինթետիկ տվյալների նշումը պետք է երևա նաև գծապատկերը առանձին բացելիս։ Նույն միջավայրում կրկնեք գործարկումը նոր պանակում։ Համեմատեք թվերը և առանցքների նշումները, եթե պատկերի ֆայլերը տարբերվում են։
+Հաշվետվության մեջ սինթետիկ տվյալների նշումը պետք է երևա նաև գծապատկերն առանձին բացելիս։ Նույն միջավայրում կրկնեք գործարկումը նոր պանակում։ Համեմատեք թվերը և առանցքների նշումները, եթե պատկերի ֆայլերը տարբերվում են։
 
 [Practice](../projects/materials-analysis/README.md) · [Source register · SHIP-01, SHIP-02, SHIP-07](../SOURCES.md) · [Prompt library](README.md)

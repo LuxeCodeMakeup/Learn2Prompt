@@ -1,7 +1,7 @@
 # Module 05 · Git and GitHub collaboration
 
-**Prerequisite** — [Module 04](../04-coding-agent/README.md), Git 2.32+, Python 3.12 with SQLite, a POSIX shell and `mktemp`. No GitHub account is needed.  
-**Study time** — 100 minutes. Lesson and illustrated notes 50, guided exercise 20, independent exercise 20, quiz 5, summary 5.  
+**Prerequisite** — [Module 04](../04-coding-agent/README.md), Git 2.32+, Python 3.12 with SQLite, a POSIX shell and `mktemp`. No GitHub account is needed.\
+**Study time** — 100 minutes. Lesson and illustrated notes 50, guided exercise 20, independent exercise 20, quiz 5, summary 5.\
 **Prompting skill** — Ask for a review of a specific change. Supply the two versions, the facts to preserve and the checks that would justify acceptance.
 
 ## Overview and learning objectives
@@ -130,14 +130,14 @@ git status --short
 cat task.csv
 ```
 
-```text
-UU task.csv
-<<<<<<< HEAD
-1,Calibrate force sensor (N),Ani,doing
-=======
-1,Calibrate force sensor A,Ani,doing
->>>>>>> origin/main
-```
+  ```text
+  UU task.csv
+  <<<<<<< HEAD
+  1,Calibrate force sensor (N),Ani,doing
+  =======
+  1,Calibrate force sensor A,Ani,doing
+  >>>>>>> origin/main
+  ```
 
 <div style="break-before: page"></div>
 

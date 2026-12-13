@@ -1,4 +1,4 @@
-"""Rebuild one approved module and optionally package a course review copy."""
+"""Build and check one module, or check all finished PDFs and optionally export a ZIP."""
 import argparse
 from pathlib import Path
 import re
@@ -10,7 +10,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 from pypdf import PdfReader
 
-from build_handbooks import ROOT, BOOKS, MODULES, build
+from build_handbooks import ROOT, BOOKS, MODULES, PROMPTS, build, module_sections
 
 
 def check_drafts(number, module):
@@ -65,6 +65,54 @@ def check_handbook(number, pdf):
     print(f"Handbook: {len(pages)} pages, navigation targets and searchable Armenian checked.")
 
 
+def check_course():
+    """Validate the shipped files without silently rebuilding an outdated copy."""
+    for number, (slug, _) in MODULES.items():
+        check_drafts(number, ROOT / "modules" / slug)
+        check_handbook(number, BOOKS / f"Learn2Prompt-{slug}.pdf")
+    if len(PdfReader(BOOKS / "03-project-brief-one-page.pdf").pages) != 1:
+        raise ValueError("The standalone brief must fit one page")
+
+    reader = PdfReader(BOOKS / "Learn2Prompt.pdf")
+    destinations = reader.named_destinations
+    position = reader.get_destination_page_number
+    expected = ["contents"]
+    for number in MODULES:
+        prefix = f"m{number}-"
+        expected.extend(prefix + key for _, key in module_sections(number))
+        expected.append(prefix + "references")
+    expected.extend(f"prompt-{name}" for name in PROMPTS)
+    order = []
+    for name in expected:
+        if name not in destinations:
+            raise ValueError(f"Missing course destination: {name}")
+        order.append(position(destinations[name]))
+    if order[0] != 0 or order != sorted(set(order)):
+        raise ValueError("Check the page sequence in the course PDF")
+    for number in MODULES:
+        page = position(destinations[f"m{number}-summary"])
+        if page + 1 != position(destinations[f"m{number}-solution-G"]):
+            raise ValueError(f"Module {number} summary does not fit one page")
+        lesson = position(destinations[f"m{number}-lesson"])
+        if not re.search("[ա-ֆ]", reader.pages[lesson].extract_text()):
+            raise ValueError(f"Check module {number} Armenian text")
+    toc = set()
+    for index, page in enumerate(reader.pages):
+        for link in page.get("/Annots", []):
+            item = link.get_object()
+            target = item.get("/Dest")
+            if isinstance(target, str):
+                if target not in destinations:
+                    raise ValueError(f"Broken link on course page {index+1}: {target}")
+                if not index:
+                    toc.add(target)
+            elif not str(item.get("/A", {}).get("/URI", "")).startswith("https://"):
+                raise ValueError(f"Unexpected PDF link on course page {index+1}")
+    if toc != {f"m{n}-lesson" for n in MODULES} | {"prompt-README"}:
+        raise ValueError("Unexpected targets in the table of contents")
+    print(f"Complete PDF: {len(reader.pages)} pages, {len(order)} sections, contents and links checked.")
+
+
 def check_structure(root):
     subprocess.run([sys.executable, "-B", str(ROOT / "tools/check_structure.py"), str(root)],
                    check=True)
@@ -96,13 +144,16 @@ def package(destination):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("module", choices=MODULES)
+    parser.add_argument("module", choices=[*MODULES, "all"])
     parser.add_argument("--archive", type=Path, help="new ZIP path for the review copy")
     args = parser.parse_args()
-    slug, _ = MODULES[args.module]
-    check_drafts(args.module, ROOT / "modules" / slug)
-    build(args.module)
-    check_handbook(args.module, BOOKS / f"Learn2Prompt-{slug}.pdf")
+    if args.module == "all":
+        check_course()
+    else:
+        slug, _ = MODULES[args.module]
+        check_drafts(args.module, ROOT / "modules" / slug)
+        build(args.module)
+        check_handbook(args.module, BOOKS / f"Learn2Prompt-{slug}.pdf")
     check_structure(ROOT)
     if args.archive:
         package(args.archive)

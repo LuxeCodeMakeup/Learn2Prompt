@@ -1,4 +1,4 @@
-# Learn2Prompt · Առաջընթաց
+# Learn2Prompt · Progress checklist
 
 Նշեք վանդակը, երբ ավարտեք համապատասխան աշխատանքը։
 
@@ -38,54 +38,56 @@
 - [ ] [One-page summary](modules/04-coding-agent/summary.md)
 - [ ] A · Verify the scaffold and a focused status change in separate folders
 
-### [05 — Համագործակցություն Git և GitHub գործիքներով](modules/05-git-collaboration/README.md)
+### [05 — Git and GitHub collaboration](modules/05-git-collaboration/README.md)
 
-- [ ] [Դաս](modules/05-git-collaboration/README.md)
+- [ ] [Lesson](modules/05-git-collaboration/README.md)
 - [ ] [05-G](exercises/05-G.md)
 - [ ] [05-I](exercises/05-I.md)
 - [ ] [05-Q](exercises/05-Q.md)
-- [ ] [Ամփոփում](modules/05-git-collaboration/summary.md)
-- [ ] A · թիմային վերանայում
+- [ ] [One-page summary](modules/05-git-collaboration/summary.md)
+- [ ] A · Shared review
 
-### [06 — Սխալների որոնում և թեստավորում](modules/06-debugging/README.md)
+### [06 — Debugging and testing with AI](modules/06-debugging/README.md)
 
-- [ ] [Դաս](modules/06-debugging/README.md)
+- [ ] [Lesson](modules/06-debugging/README.md)
 - [ ] [06-G](exercises/06-G.md)
 - [ ] [06-I](exercises/06-I.md)
 - [ ] [06-Q](exercises/06-Q.md)
-- [ ] [Ամփոփում](modules/06-debugging/summary.md)
-- [ ] A և B · սխալի և ուղղման ստուգում
+- [ ] [One-page summary](modules/06-debugging/summary.md)
+- [ ] A and B · Regression tests
 
-### [07 — Տվյալների մշակում և հետազոտություն](modules/07-data-workflows/README.md)
+### [07 — Data and research workflows](modules/07-data-workflows/README.md)
 
-- [ ] [Դաս](modules/07-data-workflows/README.md)
+- [ ] [Lesson](modules/07-data-workflows/README.md)
 - [ ] [07-G](exercises/07-G.md)
 - [ ] [07-I](exercises/07-I.md)
 - [ ] [07-Q](exercises/07-Q.md)
-- [ ] [Ամփոփում](modules/07-data-workflows/summary.md)
-- [ ] B · գծապատկեր և մեկնաբանություն
+- [ ] [One-page summary](modules/07-data-workflows/summary.md)
+- [ ] B · Report and interpretation
 
-### [08 — Նախագծի թողարկում և փոխանցում](modules/08-shipping/README.md)
+### [08 — Finishing and shipping a project](modules/08-shipping/README.md)
 
-- [ ] [Դաս](modules/08-shipping/README.md)
+- [ ] [Lesson](modules/08-shipping/README.md)
 - [ ] [08-G](exercises/08-G.md)
 - [ ] [08-I](exercises/08-I.md)
 - [ ] [08-Q](exercises/08-Q.md)
-- [ ] [Ամփոփում](modules/08-shipping/summary.md)
-- [ ] A և B · վերարտադրվող գործարկում
+- [ ] [One-page summary](modules/08-shipping/summary.md)
+- [ ] A and B · Clean handoff
 
-### [09 — Ավարտական աշխատանք](modules/09-capstone/README.md)
+### [09 — Capstone](modules/09-capstone/README.md)
 
-- [ ] [Դաս](modules/09-capstone/README.md)
+- [ ] [Lesson](modules/09-capstone/README.md)
 - [ ] [09-G](exercises/09-G.md)
 - [ ] [09-I](exercises/09-I.md)
 - [ ] [09-Q](exercises/09-Q.md)
-- [ ] [Ամփոփում](modules/09-capstone/summary.md)
-- [ ] A · պատրաստի օրինակ / B · անկախ աշխատանք
+- [ ] [One-page summary](modules/09-capstone/summary.md)
+- [ ] A · Worked submission / B · Independent analysis
 
-### Ավարտական աշխատանքի արդյունքներ
+### Capstone deliverables
 
-- [ ] [Պատրաստի օրինակ](capstone/worked.md)
-- [ ] [Ինքնուրույն աշխատանք](capstone/independent.md)
-- [ ] [Փուլային արդյունքներ](capstone/milestones.md)
-- [ ] [Գնահատում](capstone/rubric.md)
+- [ ] [Worked submission](capstone/worked.md)
+- [ ] [Independent brief](capstone/independent.md)
+- [ ] [Milestones](capstone/milestones.md)
+- [ ] [Scoring rubric](capstone/rubric.md)
+- [ ] Deliver the 14 files and reproduce both CSVs from a clean folder.
+- [ ] Meet the 80/100 threshold and all three mandatory pass conditions.

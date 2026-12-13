@@ -1,7 +1,7 @@
 # Module 08 · Finishing and shipping a project
 
-**Prerequisite** — [Module 07](../07-data-workflows/README.md), Python 3.12 with `sqlite3`, `venv` and `pip`, a POSIX shell, `mktemp` and access to the packages in Project B.  
-**Study time** — 80 minutes. Lesson and illustrated notes 35, guided exercise 15, independent exercise 20, quiz 5, summary 5.  
+**Prerequisite** — [Module 07](../07-data-workflows/README.md), Python 3.12 with `sqlite3`, `venv` and `pip`, a POSIX shell, `mktemp` and access to the packages in Project B.\
+**Study time** — 80 minutes. Lesson and illustrated notes 35, guided exercise 15, independent exercise 20, quiz 5, summary 5.\
 **Prompting skill** — Ask for a handoff that a teammate can repeat. Separate observed results, untested claims and reasons to hold a release.
 
 ## Learning objectives
@@ -15,7 +15,7 @@
 
 Արամը բացում է Անիի ուղարկած լարման գծապատկերը։ Նա ուզում է կրկնել հաշվարկը։ Բավակա՞ն է նկարը։ Արամին պետք են նաև ծրագիրը, մուտքային ֆայլը և գործարկման քայլերը։
 
-**Release**-ը նախագծի այն տարբերակն է, որը տալիս եք ուրիշներին որոշակի աշխատանքի համար։ **Handoff**-ը այդ աշխատանքի փոխանցումն է՝ ֆայլերով, հրահանգներով ու սպասվող արդյունքով։ **Clean setup**-ի ժամանակ թիմակիցը սկսում է նոր պանակից։ Նա չի օգտագործում հեղինակի արդեն տեղադրած լրացուցիչ փաթեթները կամ նախկին փորձի արդյունքը։
+**Release**-ը նախագծի այն տարբերակն է, որը տալիս եք ուրիշներին որոշակի աշխատանքի համար։ **Handoff**-ն այդ աշխատանքի փոխանցումն է՝ ֆայլերով, հրահանգներով ու սպասվող արդյունքով։ **Clean setup**-ի ժամանակ թիմակիցը սկսում է նոր պանակից։ Նա չի օգտագործում հեղինակի արդեն տեղադրած լրացուցիչ փաթեթները կամ նախկին փորձի արդյունքը։
 
 **Dependency**-ն այն բաղադրիչն է, որն անհրաժեշտ է ընտրված գործողության համար։ Python-ի հետ տրամադրվող գրադարանները կազմում են **standard library**-ն։
 
@@ -194,7 +194,7 @@ python3 -m venv .venv
 
 ## 3. Remove secrets from the handoff
 
-**Secret**-ը գաղտնի արժեք է, որով կարելի է օգտվել ծառայությունից։ Երկու տեղային նախագծերն էլ աշխատում են առանց նման արժեքի։ Ենթադրենք՝ հետագայում tracker-ը պետք է ծառայության միջոցով ծանուցումներ ուղարկի։ **Environment variable**-ը անուն ունեցող արժեք է, որը ծրագիրը կարող է ստանալ գործարկման միջավայրից։
+**Secret**-ը գաղտնի արժեք է, որով կարելի է օգտվել ծառայությունից։ Երկու տեղային նախագծերն էլ աշխատում են առանց նման արժեքի։ Ենթադրենք՝ հետագայում tracker-ը պետք է ծառայության միջոցով ծանուցումներ ուղարկի։ **Environment variable**-ն անուն ունեցող արժեք է, որը ծրագիրը կարող է ստանալ գործարկման միջավայրից։
 
 **Fictional configuration example · Unused by both projects**
 
